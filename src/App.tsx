@@ -99,12 +99,9 @@ export function App() {
   );
 
   return (
-    <div ref={rootRef} className="min-h-screen bg-white text-[#231112] pb-14 md:pb-0">
+    <div ref={rootRef} className="min-h-screen bg-white text-[#231112]">
       <IntroLoader onComplete={handleIntroComplete} />
-      <Navbar
-        onBookClick={() => openBooking('consultation')}
-        onGalleryClick={() => setGalleryOpen(true)}
-      />
+      <Navbar onBookClick={() => openBooking('consultation')} />
 
       <Routes>
         <Route path="/" element={homePage} />

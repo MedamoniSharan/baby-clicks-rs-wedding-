@@ -39,7 +39,7 @@ export const WhatsAppFloat: React.FC = () => {
       aria-hidden={!visible}
       tabIndex={visible ? 0 : -1}
       className={cn(
-        'group fixed bottom-[64px] right-3 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_8px_24px_rgba(37,211,102,0.45)] transition-all duration-300 hover:scale-110 active:scale-95 md:bottom-5 md:right-5',
+        'group fixed bottom-5 right-4 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_8px_24px_rgba(37,211,102,0.45)] transition-all duration-300 hover:scale-110 active:scale-95 md:right-5',
         visible
           ? 'translate-y-0 scale-100 opacity-100 pointer-events-auto'
           : 'translate-y-4 scale-90 opacity-0 pointer-events-none'

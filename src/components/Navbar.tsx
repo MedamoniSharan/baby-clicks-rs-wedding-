@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Camera, ChevronDown, Instagram, Mail, MapPin, Menu, Phone, Share2, X } from 'lucide-react';
+import { Camera, ChevronDown, Instagram, Menu, Share2, X } from 'lucide-react';
 import { BrandMark } from './BrandMark';
 import { BadgePillButton, cn } from './ui/Buttons';
 import { NAV_STRUCTURE } from '../data/routesData';
@@ -9,10 +9,9 @@ const INSTAGRAM_URL = 'https://www.instagram.com/babyclicksstudio?evlk=d3FjNGJ4d
 
 interface NavbarProps {
   onBookClick: () => void;
-  onGalleryClick: () => void;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ onBookClick, onGalleryClick }) => {
+export const Navbar: React.FC<NavbarProps> = ({ onBookClick }) => {
   const location = useLocation();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -307,41 +306,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onBookClick, onGalleryClick }) =
           </div>
         )}
       </header>
-
-      {/* Mobile Fixed Bottom Action Bar */}
-      <div className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 border-t border-white/10 bg-[#1F2222]/95 py-2 text-white backdrop-blur-md md:hidden">
-        <a
-          href="tel:9963081244"
-          className="flex flex-col items-center justify-center gap-1 text-[9.5px] font-medium tracking-[0.08em] text-white/90 hover:text-white"
-        >
-          <Phone className="h-3.5 w-3.5" />
-          <span>CALL</span>
-        </a>
-        <a
-          href="mailto:hello@babyclicksstudio.com"
-          className="flex flex-col items-center justify-center gap-1 text-[9.5px] font-medium tracking-[0.08em] text-white/90 hover:text-white"
-        >
-          <Mail className="h-3.5 w-3.5" />
-          <span>EMAIL</span>
-        </a>
-        <button
-          type="button"
-          onClick={onGalleryClick}
-          className="flex flex-col items-center justify-center gap-1 text-[9.5px] font-medium tracking-[0.08em] text-white/90 hover:text-white cursor-pointer"
-        >
-          <MapPin className="h-3.5 w-3.5" />
-          <span>GALLERY</span>
-        </button>
-        <a
-          href={INSTAGRAM_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex flex-col items-center justify-center gap-1 text-[9.5px] font-medium tracking-[0.08em] text-white/90 hover:text-white"
-        >
-          <Instagram className="h-3.5 w-3.5" />
-          <span>INSTA</span>
-        </a>
-      </div>
     </>
   );
 };
