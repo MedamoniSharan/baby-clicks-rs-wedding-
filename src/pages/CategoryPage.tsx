@@ -1,9 +1,19 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import gsap from 'gsap';
-import { ArrowRight, Calendar, Check, Clock, Sparkles } from 'lucide-react';
-import { CategoryPageContent } from '../data/routesData';
-import { EspressoShimmerButton, SoftGlassButton } from '../components/ui/Buttons';
+import {
+  ArrowLeft,
+  ArrowRight,
+  ChevronLeft,
+  ChevronRight,
+  LayoutGrid,
+  Maximize2,
+  Minimize2,
+  Pause,
+  Play,
+  X,
+} from 'lucide-react';
+import { CategoryPageContent, GalleryPhoto } from '../data/routesData';
+import { EspressoShimmerButton } from '../components/ui/Buttons';
 
 interface CategoryPageProps {
   content: CategoryPageContent;
@@ -14,182 +24,254 @@ interface CategoryPageProps {
 export const CategoryPage: React.FC<CategoryPageProps> = ({
   content,
   onBookSession,
-  onOpenGallery,
 }) => {
-  const pageRef = useRef<HTMLDivElement>(null);
+  // LightGallery-style lightbox state
+  const [lightboxPhotos, setLightboxPhotos] = useState<GalleryPhoto[] | null>(null);
+  const [lightboxIdx, setLightboxIdx] = useState(0);
+  const [autoplay, setAutoplay] = useState(false);
+  const [isFullscreen, setIsFullscreen] = useState(false);
+
+  const openLightbox = (photos: GalleryPhoto[], index: number) => {
+    setLightboxPhotos(photos);
+    setLightboxIdx(index);
+    setAutoplay(false);
+  };
+
+  const closeLightbox = () => {
+    setLightboxPhotos(null);
+    setAutoplay(false);
+    if (document.fullscreenElement) {
+      document.exitFullscreen().catch(() => {});
+    }
+    setIsFullscreen(false);
+  };
+
+  const prevPhoto = () => {
+    if (!lightboxPhotos) return;
+    setLightboxIdx((i) => (i - 1 + lightboxPhotos.length) % lightboxPhotos.length);
+  };
+
+  const nextPhoto = () => {
+    if (!lightboxPhotos) return;
+    setLightboxIdx((i) => (i + 1) % lightboxPhotos.length);
+  };
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.from('.cat-stagger', {
-        y: 22,
-        opacity: 0,
-        duration: 0.75,
-        stagger: 0.1,
-        ease: 'power3.out',
-      });
-    }, pageRef);
+    if (!lightboxPhotos || !autoplay) return;
+    const timer = window.setInterval(() => {
+      setLightboxIdx((i) => (i + 1) % lightboxPhotos.length);
+    }, 3000);
+    return () => window.clearInterval(timer);
+  }, [lightboxPhotos, autoplay]);
 
-    return () => ctx.revert();
-  }, [content.slug]);
+  useEffect(() => {
+    if (!lightboxPhotos) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') prevPhoto();
+      if (e.key === 'ArrowRight') nextPhoto();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  });
+
+  const toggleFullscreen = async () => {
+    try {
+      if (!document.fullscreenElement) {
+        await document.documentElement.requestFullscreen();
+        setIsFullscreen(true);
+      } else {
+        await document.exitFullscreen();
+        setIsFullscreen(false);
+      }
+    } catch {
+      // Ignore fullscreen error in restricted environments
+    }
+  };
 
   return (
-    <div ref={pageRef} className="bg-white pt-32 sm:pt-40 pb-20">
-      <div className="mx-auto max-w-[1140px] px-5 sm:px-8">
-        {/* Breadcrumb */}
-        <nav
-          aria-label="Breadcrumb"
-          className="cat-stagger mb-5 flex flex-wrap items-center gap-2 text-[11.5px] font-medium text-[#9A898B]"
-        >
-          <Link to="/" className="transition-colors hover:text-[#231112]">
-            Home
-          </Link>
-          <span>/</span>
-          {content.parentRoute && (
-            <>
-              <Link
-                to={content.parentRoute.path}
-                className="transition-colors hover:text-[#231112]"
-              >
-                {content.parentRoute.label}
-              </Link>
-              <span>/</span>
-            </>
-          )}
-          <span className="text-[#231112]">{content.eyebrow}</span>
-        </nav>
+    <div className="min-h-screen bg-[#F4F5F4] pt-32 sm:pt-40 pb-20 text-[#231112]">
+      {/* Centered Intro Block above Photos (matching thekidsphotos.com/portfolio/newborn) */}
+      <div className="mx-auto max-w-[1200px] px-4 text-center sm:px-6">
+        <h1 className="font-serif text-[30px] sm:text-[42px] font-normal leading-[1.18] tracking-[-0.015em] text-[#231112]">
+          {content.pageTitle}
+        </h1>
+        <h2 className="mt-2 font-serif text-[16px] sm:text-[20px] font-normal text-[#4E4E4E]">
+          {content.idealTimeHeading}
+        </h2>
+        <p className="mx-auto mt-3 max-w-[680px] text-[14px] leading-[1.65] text-[#616463]">
+          {content.description}
+        </p>
 
-        {/* Main 2-Column Editorial Split */}
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
-          <div className="lg:col-span-6">
-            <span className="cat-stagger inline-flex items-center gap-1.5 rounded-full bg-[#FCEAF0] px-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#9E5268]">
-              <Sparkles className="h-3 w-3" />
-              {content.eyebrow}
-            </span>
+        {/* Quick Sub-Route Pills & Book CTA */}
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+          <EspressoShimmerButton onClick={() => onBookSession(content.packageId)}>
+            Book {content.eyebrow}
+          </EspressoShimmerButton>
+          {content.subRoutes?.map((sub) => (
+            <Link
+              key={sub.path}
+              to={sub.path}
+              className="inline-flex items-center gap-1.5 rounded-full border border-black/10 bg-white px-5 py-2.5 text-[13px] font-medium text-[#231112] shadow-xs transition hover:border-[#C46B84] hover:text-[#9E5268]"
+            >
+              <span>{sub.label}</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          ))}
+        </div>
+      </div>
 
-            <h1 className="cat-stagger mt-4 text-[34px] sm:text-[48px] font-semibold leading-[1.06] tracking-[-0.032em] text-[#231112]">
-              {content.titleMain}{' '}
-              <span className="text-[#9A898B]">{content.titleMuted}</span>
-            </h1>
+      {/* Pure Picture Grids (4-col desktop, 2-col mobile, 1:1 square, 10px gutters, sharp edges) */}
+      <div className="mx-auto mt-12 max-w-[1220px] space-y-14 px-0 sm:px-5">
+        {content.gallerySections.map((section) => (
+          <section key={section.title}>
+            <h2 className="mb-5 px-4 text-center font-serif text-[22px] sm:text-[26px] font-normal text-[#231112] sm:px-0">
+              {section.title}
+            </h2>
 
-            <p className="cat-stagger mt-4 max-w-[500px] text-[14.5px] leading-[1.68] text-[#6E5E60]">
-              {content.subtitle}
-            </p>
-
-            {/* Quick Session Metrics Strip */}
-            <div className="cat-stagger mt-7 grid grid-cols-3 gap-3 rounded-[22px] border border-[#F1E3E7] bg-[#FDF8F9] p-4">
-              <div>
-                <p className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-[#9A898B]">
-                  <Calendar className="h-3 w-3 text-[#C26C85]" />
-                  Ideal Time
-                </p>
-                <p className="mt-1 text-[13px] font-semibold text-[#231112]">
-                  {content.idealWindow}
-                </p>
-              </div>
-              <div>
-                <p className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-[#9A898B]">
-                  <Clock className="h-3 w-3 text-[#C26C85]" />
-                  Duration
-                </p>
-                <p className="mt-1 text-[13px] font-semibold text-[#231112]">
-                  {content.duration}
-                </p>
-              </div>
-              <div>
-                <p className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-[#9A898B]">
-                  <Sparkles className="h-3 w-3 text-[#C26C85]" />
-                  Gallery
-                </p>
-                <p className="mt-1 text-[13px] font-semibold text-[#231112]">
-                  {content.deliverables}
-                </p>
+            <div className="bg-white p-[9px] sm:p-[10px]">
+              <div className="grid grid-cols-2 gap-[9px] sm:gap-[10px] md:grid-cols-4">
+                {section.photos.map((photo, idx) => (
+                  <button
+                    key={`${section.title}-${idx}`}
+                    type="button"
+                    onClick={() => openLightbox(section.photos, idx)}
+                    aria-label={`View ${photo.alt}`}
+                    className="block aspect-square w-full cursor-pointer overflow-hidden rounded-none border-0 bg-[#EAE6E8] p-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#231112]"
+                  >
+                    <img
+                      src={photo.src}
+                      alt={photo.alt}
+                      loading="lazy"
+                      className="block h-full w-full rounded-none object-cover"
+                    />
+                  </button>
+                ))}
               </div>
             </div>
+          </section>
+        ))}
+      </div>
 
-            {/* Included Highlights */}
-            <ul className="cat-stagger mt-6 space-y-2.5 text-[13.5px] text-[#4E3E40]">
-              {content.highlights.map((item) => (
-                <li key={item} className="flex items-center gap-2.5">
-                  <span className="flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-full bg-[#F7DCE4] text-[#B85B75]">
-                    <Check className="h-2.5 w-2.5 stroke-[2.5]" />
-                  </span>
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-
-            <div className="cat-stagger mt-8 flex flex-wrap items-center gap-3">
-              <EspressoShimmerButton onClick={() => onBookSession(content.packageId)}>
-                Book This Session
-              </EspressoShimmerButton>
-              <SoftGlassButton onClick={onOpenGallery}>
-                View Full Portfolio
-              </SoftGlassButton>
+      {/* Expanded Studio FAQs (matching thekidsphotos.com) */}
+      <div className="mx-auto mt-16 max-w-[960px] px-5 sm:px-8">
+        <h2 className="text-center font-serif text-[24px] sm:text-[28px] font-normal text-[#231112]">
+          {content.eyebrow} FAQs
+        </h2>
+        <div className="mt-8 space-y-6">
+          {content.faqs.map((faq) => (
+            <div key={faq.question} className="border-b border-black/[0.07] pb-5">
+              <h3 className="text-[15.5px] font-semibold text-[#231112]">{faq.question}</h3>
+              <p className="mt-1.5 text-[14px] leading-[1.65] text-[#5B5E5D]">{faq.answer}</p>
             </div>
-          </div>
-
-          {/* Right Framed Studio Showcase */}
-          <div className="cat-stagger lg:col-span-6">
-            <div className="relative mx-auto max-w-[500px] overflow-hidden rounded-[32px] bg-gradient-to-br from-[#FBEBF0] via-[#F2CBD6] to-[#E5ACBC] p-5 sm:p-7 shadow-[0_24px_60px_-20px_rgba(168,94,116,0.28)]">
-              <div className="overflow-hidden rounded-[22px] bg-white shadow-lg">
-                <img
-                  src={content.heroImage}
-                  alt={content.eyebrow}
-                  className="aspect-[4/4.2] w-full object-cover object-center transition-transform duration-700 hover:scale-[1.03]"
-                />
-              </div>
-              <div className="mt-4 flex items-center justify-between rounded-[18px] glass-card px-4 py-3">
-                <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#9E5268]">
-                    Baby Clicks Studio
-                  </p>
-                  <p className="text-[13px] font-semibold text-[#231112]">
-                    All gowns, organic wraps &amp; lighting included
-                  </p>
-                </div>
-                <img
-                  src={content.secondaryImage}
-                  alt=""
-                  className="h-11 w-11 rounded-xl object-cover ring-2 ring-white"
-                />
-              </div>
-            </div>
-          </div>
+          ))}
         </div>
 
-        {/* Sub-Routes / Related Ceremonies Section */}
-        {content.relatedRoutes && content.relatedRoutes.length > 0 && (
-          <div className="mt-20 border-t border-[#F2E6EA] pt-14">
-            <p className="text-[10.5px] font-semibold uppercase tracking-[0.2em] text-[#9A898B]">
-              Explore Related Sessions
-            </p>
-            <div className="mt-5 grid grid-cols-1 gap-6 sm:grid-cols-2">
-              {content.relatedRoutes.map((rel) => (
-                <Link
-                  key={rel.path}
-                  to={rel.path}
-                  className="group flex items-center gap-5 rounded-[24px] border border-[#F1E4E8] bg-[#FDF9FA] p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#E2B5C3] hover:shadow-[0_16px_36px_-14px_rgba(168,94,116,0.22)]"
-                >
-                  <img
-                    src={rel.image}
-                    alt={rel.label}
-                    className="h-24 w-24 shrink-0 rounded-[18px] object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center justify-between gap-2">
-                      <h3 className="text-[17px] font-semibold text-[#231112]">{rel.label}</h3>
-                      <ArrowRight className="h-4 w-4 text-[#9E5268] transition-transform duration-300 group-hover:translate-x-1" />
-                    </div>
-                    <p className="mt-1 text-[12.5px] leading-relaxed text-[#7D6C6E]">
-                      {rel.description}
-                    </p>
-                  </div>
-                </Link>
-              ))}
+        {/* Bottom Category Pagination: ← Previous | Grid Home | Next → */}
+        <div className="mt-12 flex items-center justify-between border-t border-black/10 pt-8 text-[13.5px] font-medium text-[#231112]">
+          <Link
+            to={content.prevRoute.path}
+            className="inline-flex items-center gap-2 transition-opacity hover:opacity-65"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            <span>{content.prevRoute.label}</span>
+          </Link>
+
+          <Link
+            to="/"
+            aria-label="Back to Home"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-black/10 bg-white text-[#231112] transition hover:bg-[#EAE6E8]"
+          >
+            <LayoutGrid className="h-4 w-4" />
+          </Link>
+
+          <Link
+            to={content.nextRoute.path}
+            className="inline-flex items-center gap-2 transition-opacity hover:opacity-65"
+          >
+            <span>{content.nextRoute.label}</span>
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
+      </div>
+
+      {/* LightGallery-Style Full-Screen Off-White Lightbox */}
+      {lightboxPhotos && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Portrait lightbox viewer"
+          className="fixed inset-0 z-[90] flex flex-col items-center justify-center bg-[#F4F5F4]/98 backdrop-blur-sm"
+        >
+          {/* Top Bar Controls */}
+          <div className="absolute inset-x-0 top-0 z-20 flex items-center justify-between px-4 py-3.5 sm:px-6">
+            <div className="flex items-center gap-4 text-[#231112]">
+              <button
+                type="button"
+                onClick={() => setAutoplay((v) => !v)}
+                aria-label={autoplay ? 'Pause slideshow' : 'Play slideshow'}
+                className="flex h-9 w-9 items-center justify-center rounded-full transition hover:bg-black/5 cursor-pointer"
+              >
+                {autoplay ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
+              </button>
+              <span className="text-[13.5px] font-medium tabular-nums text-[#4E4E4E]">
+                {lightboxIdx + 1} / {lightboxPhotos.length}
+              </span>
+            </div>
+
+            <div className="flex items-center gap-2 text-[#231112]">
+              <button
+                type="button"
+                onClick={toggleFullscreen}
+                aria-label="Toggle fullscreen"
+                className="flex h-9 w-9 items-center justify-center rounded-full transition hover:bg-black/5 cursor-pointer"
+              >
+                {isFullscreen ? (
+                  <Minimize2 className="h-4 w-4" />
+                ) : (
+                  <Maximize2 className="h-4 w-4" />
+                )}
+              </button>
+              <button
+                type="button"
+                onClick={closeLightbox}
+                aria-label="Close lightbox"
+                className="flex h-9 w-9 items-center justify-center rounded-full transition hover:bg-black/5 cursor-pointer"
+              >
+                <X className="h-5 w-5" />
+              </button>
             </div>
           </div>
-        )}
-      </div>
+
+          {/* Uncropped Portrait Image */}
+          <div className="relative flex h-full w-full items-center justify-center px-4 py-16">
+            <img
+              src={lightboxPhotos[lightboxIdx].fullSrc}
+              alt={lightboxPhotos[lightboxIdx].alt}
+              className="max-h-[82vh] max-w-[92vw] object-contain shadow-[0_24px_60px_-20px_rgba(0,0,0,0.22)]"
+            />
+
+            {/* Left / Right Navigation Hit Zones */}
+            <button
+              type="button"
+              onClick={prevPhoto}
+              aria-label="Previous photo"
+              className="absolute inset-y-16 left-0 flex w-1/4 items-center justify-start pl-3 sm:pl-6 text-[#231112]/40 transition hover:text-[#231112] cursor-pointer focus:outline-none"
+            >
+              <ChevronLeft className="h-8 w-8" strokeWidth={1.4} />
+            </button>
+
+            <button
+              type="button"
+              onClick={nextPhoto}
+              aria-label="Next photo"
+              className="absolute inset-y-16 right-0 flex w-1/4 items-center justify-end pr-3 sm:pr-6 text-[#231112]/40 transition hover:text-[#231112] cursor-pointer focus:outline-none"
+            >
+              <ChevronRight className="h-8 w-8" strokeWidth={1.4} />
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

@@ -53,245 +53,458 @@ export const NAV_STRUCTURE: NavItemConfig[] = [
   { label: 'Birthday Shoots', path: '/birthday-shoots' },
 ];
 
+export interface GalleryPhoto {
+  src: string;
+  fullSrc: string;
+  alt: string;
+}
+
+export interface GallerySectionBlock {
+  title: string;
+  photos: GalleryPhoto[];
+}
+
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
 export interface CategoryPageContent {
   slug: string;
   eyebrow: string;
-  titleMain: string;
-  titleMuted: string;
-  subtitle: string;
+  pageTitle: string;
+  idealTimeHeading: string;
+  description: string;
   packageId: string;
-  idealWindow: string;
-  duration: string;
-  deliverables: string;
-  heroImage: string;
-  secondaryImage: string;
-  highlights: string[];
-  parentRoute?: { label: string; path: string };
-  relatedRoutes?: { label: string; path: string; description: string; image: string }[];
+  gallerySections: GallerySectionBlock[];
+  faqs: FaqItem[];
+  prevRoute: { label: string; path: string };
+  nextRoute: { label: string; path: string };
+  subRoutes?: { label: string; path: string }[];
 }
+
+const NEWBORN_SECTION_A: GalleryPhoto[] = [
+  {
+    src: '/images/gallery/nb-1.jpg',
+    fullSrc: '/images/hero-newborn.jpg',
+    alt: 'Parent hands cradling sleeping newborn in knit swaddle',
+  },
+  {
+    src: '/images/gallery/nb-2-bw.jpg',
+    fullSrc: '/images/pricing-newborn-sleep.jpg',
+    alt: 'Fine-art monochrome portrait of sleeping newborn',
+  },
+  {
+    src: '/images/gallery/nb-3-face.jpg',
+    fullSrc: '/images/pricing-baby-macro.jpg',
+    alt: 'Macro close-up of sleeping newborn cheek and lips',
+  },
+  {
+    src: '/images/gallery/nb-6-mother.jpg',
+    fullSrc: '/images/footer-video-poster.jpg',
+    alt: 'Loving mother holding newborn by sunlit window',
+  },
+  {
+    src: '/images/gallery/nb-4-hands.jpg',
+    fullSrc: '/images/hero-newborn.jpg',
+    alt: 'Delicate hands holding baby wrapped in oatmeal knit',
+  },
+  {
+    src: '/images/gallery/nb-5-mirror.jpg',
+    fullSrc: '/images/pricing-newborn-sleep.jpg',
+    alt: 'Newborn nestled among soft blush rose petals',
+  },
+  {
+    src: '/images/gallery/nb-7-mother-bw.jpg',
+    fullSrc: '/images/footer-video-poster.jpg',
+    alt: 'Timeless black and white mother and baby portrait',
+  },
+  {
+    src: '/images/gallery/nb-8-rosy.jpg',
+    fullSrc: '/images/pricing-baby-macro.jpg',
+    alt: 'Rosy warm-light portrait of sleeping infant',
+  },
+];
+
+const MATERNITY_SECTION_A: GalleryPhoto[] = [
+  {
+    src: '/images/gallery/mat-1.jpg',
+    fullSrc: '/images/maternity-bump.jpg',
+    alt: 'Expectant mother in flowing blush silk maternity gown',
+  },
+  {
+    src: '/images/gallery/mat-2-bw.jpg',
+    fullSrc: '/images/maternity-bump.jpg',
+    alt: 'Classic monochrome maternity silhouette portrait',
+  },
+  {
+    src: '/images/gallery/mat-3-hands.jpg',
+    fullSrc: '/images/pricing-maternity-hands.jpg',
+    alt: 'Expectant mother hands gently resting on baby bump',
+  },
+  {
+    src: '/images/gallery/mat-4-silk.jpg',
+    fullSrc: '/images/maternity-bump.jpg',
+    alt: 'Draped pastel chiffon maternity studio portrait',
+  },
+  {
+    src: '/images/gallery/mat-5-drape.jpg',
+    fullSrc: '/images/pricing-maternity-hands.jpg',
+    alt: 'Soft window-lit close-up of silk maternity gown',
+  },
+  {
+    src: '/images/gallery/mat-6-bw.jpg',
+    fullSrc: '/images/pricing-maternity-hands.jpg',
+    alt: 'Editorial black and white maternity hands detail',
+  },
+  {
+    src: '/images/gallery/nb-6-mother.jpg',
+    fullSrc: '/images/footer-video-poster.jpg',
+    alt: 'Mother holding baby in warm golden studio light',
+  },
+  {
+    src: '/images/gallery/nb-1.jpg',
+    fullSrc: '/images/hero-newborn.jpg',
+    alt: 'First days after maternity—newborn in knit swaddle',
+  },
+];
+
+const STUDIO_HIGHLIGHTS: GalleryPhoto[] = [
+  {
+    src: '/images/gallery/nb-1.jpg',
+    fullSrc: '/images/hero-newborn.jpg',
+    alt: 'Baby Clicks Studio natural blush floral setup',
+  },
+  {
+    src: '/images/gallery/mat-1.jpg',
+    fullSrc: '/images/maternity-bump.jpg',
+    alt: 'Complimentary silk couture maternity wardrobe',
+  },
+  {
+    src: '/images/gallery/nb-3-face.jpg',
+    fullSrc: '/images/pricing-baby-macro.jpg',
+    alt: 'Warm 26°C newborn cozy posing session',
+  },
+  {
+    src: '/images/gallery/mat-3-hands.jpg',
+    fullSrc: '/images/pricing-maternity-hands.jpg',
+    alt: 'Soft daylight portrait window setup',
+  },
+];
 
 export const CATEGORY_PAGES: Record<string, CategoryPageContent> = {
   '/maternity-photoshoot': {
     slug: '/maternity-photoshoot',
     eyebrow: 'Maternity Photoshoot',
-    titleMain: 'Glowing silhouettes',
-    titleMuted: 'in soft silk & light',
-    subtitle:
-      'Celebrate the quiet beauty of motherhood with bespoke draped couture gowns, warm natural window lighting, and intimate partner portraits.',
+    pageTitle: 'Glowing Silhouettes of Motherhood',
+    idealTimeHeading: 'Ideal Time: Weeks 28 – 34 of Pregnancy',
+    description:
+      'Our maternity sessions celebrate the quiet strength and radiance of expecting mothers with 40+ complimentary couture silk gowns and soft natural light.',
     packageId: 'maternity',
-    idealWindow: 'Weeks 28 – 34',
-    duration: '90 min studio',
-    deliverables: '30 edited portraits',
-    heroImage: '/images/maternity-bump.jpg',
-    secondaryImage: '/images/pricing-maternity-hands.jpg',
-    highlights: [
-      '40+ complimentary blush, ivory & silk maternity gowns',
-      'Gentle posing guidance for solo, partner & sibling portraits',
-      'Soft natural daylight & fine-art backlit silhouettes',
-      'Private online heirloom gallery with print-ready files',
+    subRoutes: [{ label: 'Sreemantham Ceremony', path: '/maternity-photoshoot/sreemantham' }],
+    gallerySections: [
+      { title: 'Signature Maternity Portraits', photos: MATERNITY_SECTION_A },
+      { title: 'Baby Clicks Studio Wardrobe & Light', photos: STUDIO_HIGHLIGHTS },
     ],
-    relatedRoutes: [
+    faqs: [
       {
-        label: 'Sreemantham',
-        path: '/maternity-photoshoot/sreemantham',
-        description:
-          'Preserve traditional floral blessings, silk sarees, and joyful family rituals.',
-        image: '/images/pricing-maternity-hands.jpg',
+        question: 'When is the best time to book a maternity photoshoot?',
+        answer:
+          'Between 28 and 34 weeks is ideal—your bump is beautifully defined while you are still comfortable posing in flowing gowns.',
+      },
+      {
+        question: 'Are maternity gowns and accessories included?',
+        answer:
+          'Yes. Every maternity session includes complimentary access to our curated studio wardrobe of 40+ blush, ivory, and silk gowns.',
+      },
+      {
+        question: 'Can my partner and older children join the shoot?',
+        answer:
+          'Absolutely! Family and partner portraits are included in all maternity sessions at no additional fee.',
       },
     ],
+    prevRoute: { label: 'Birthday Shoots', path: '/birthday-shoots' },
+    nextRoute: { label: 'Sreemantham', path: '/maternity-photoshoot/sreemantham' },
   },
+
   '/maternity-photoshoot/sreemantham': {
     slug: '/maternity-photoshoot/sreemantham',
-    eyebrow: 'Maternity · Ceremony',
-    titleMain: 'Sreemantham rituals',
-    titleMuted: 'framed with warmth',
-    subtitle:
-      'From fresh jasmine garlands and glowing turmeric blessings to candid family laughter, we document your Sreemantham ceremony with timeless grace.',
+    eyebrow: 'Maternity · Sreemantham',
+    pageTitle: 'Sreemantham Blessings & Tradition',
+    idealTimeHeading: 'Ideal Time: 7th or 9th Month Ceremony',
+    description:
+      'From fresh jasmine garlands and glowing turmeric blessings to joyful family embraces, we capture every cherished moment of your Sreemantham.',
     packageId: 'maternity',
-    idealWindow: '7th or 9th month',
-    duration: '3 – 4 hrs coverage',
-    deliverables: '60+ curated frames',
-    heroImage: '/images/pricing-maternity-hands.jpg',
-    secondaryImage: '/images/maternity-bump.jpg',
-    highlights: [
-      'Candid ritual storytelling + posed traditional portraits',
-      'Rich true-to-life skin & Kanjeevaram silk color grading',
-      'Multi-generation family, elders & couple frames included',
-      'Optional fine-art linen keepsake album delivery',
+    gallerySections: [
+      {
+        title: 'Sreemantham & Traditional Portraits',
+        photos: [
+          MATERNITY_SECTION_A[2],
+          MATERNITY_SECTION_A[0],
+          MATERNITY_SECTION_A[4],
+          MATERNITY_SECTION_A[3],
+          MATERNITY_SECTION_A[1],
+          MATERNITY_SECTION_A[5],
+          MATERNITY_SECTION_A[6],
+          MATERNITY_SECTION_A[7],
+        ],
+      },
+      { title: 'Family Rituals & Silk Details', photos: STUDIO_HIGHLIGHTS },
     ],
-    parentRoute: { label: 'Maternity Photoshoot', path: '/maternity-photoshoot' },
+    faqs: [
+      {
+        question: 'Do you cover Sreemantham ceremonies at home or a banquet hall?',
+        answer:
+          'Yes, our team travels to your home, temple, or celebration venue across the city with compact natural-fill lighting.',
+      },
+      {
+        question: 'Do you capture both candid rituals and posed family group photos?',
+        answer:
+          'Yes—we document every traditional blessing unobtrusively and dedicate time for multi-generation couple and elders portraits.',
+      },
+    ],
+    prevRoute: { label: 'Maternity Photoshoot', path: '/maternity-photoshoot' },
+    nextRoute: { label: 'Newborn Baby Photoshoot', path: '/newborn-photoshoot' },
   },
+
   '/newborn-photoshoot': {
     slug: '/newborn-photoshoot',
     eyebrow: 'Newborn Baby Photoshoot',
-    titleMain: 'Tiny fingers &',
-    titleMuted: 'peaceful first days',
-    subtitle:
-      'Our warm 26°C newborn sanctuary is designed around your baby’s comfort—complete with organic knit swaddles, unhurried feeding breaks, and gentle posing.',
+    pageTitle: 'Precious Beginnings Captured Forever',
+    idealTimeHeading: 'Ideal Time: 5–15 days old (can be done up to 30 days)',
+    description:
+      'Our newborn photography preserves the innocence, tiny details, and pure love of your little one’s first days in a warm 26°C sanctuary.',
     packageId: 'newborn',
-    idealWindow: 'Days 5 – 14',
-    duration: '3 hrs unhurried',
-    deliverables: '45 fine-art portraits',
-    heroImage: '/images/hero-newborn.jpg',
-    secondaryImage: '/images/pricing-newborn-sleep.jpg',
-    highlights: [
-      'Warm 26°C sanitized studio tailored for sleepy newborns',
-      'Hand-knitted organic oatmeal & blush cashmere wraps',
-      'Macro detail frames of tiny eyelashes, lips & toes',
-      'Includes parent & sibling cuddle portraits at no extra cost',
+    subRoutes: [{ label: 'Annaprasana Ceremony', path: '/newborn-photoshoot/annaprasana' }],
+    gallerySections: [
+      { title: 'Signature Newborn Portraits', photos: NEWBORN_SECTION_A },
+      { title: 'Tiny Details & Baby Clicks Studio', photos: STUDIO_HIGHLIGHTS },
     ],
-    relatedRoutes: [
+    faqs: [
       {
-        label: 'Annaprasana',
-        path: '/newborn-photoshoot/annaprasana',
-        description:
-          'Capture your little one’s sacred first solid-food milestone surrounded by loved ones.',
-        image: '/images/pricing-baby-macro.jpg',
+        question: 'When should we schedule our newborn photoshoot?',
+        answer:
+          'Ideally while you are in your 2nd or 3rd trimester so we can reserve your due-date window, and photograph baby between 5 and 15 days old.',
+      },
+      {
+        question: 'Is the studio safe and warm enough for a newborn?',
+        answer:
+          'Yes. Our studio is heated to a cozy 26°C, sanitized before every session, and stocked with organic cashmere wraps and a private feeding lounge.',
+      },
+      {
+        question: 'How long does a newborn session take?',
+        answer:
+          'Sessions are completely unhurried (around 2.5 to 3 hours) to allow plenty of time for feeding, soothing, and cuddle breaks.',
       },
     ],
+    prevRoute: { label: 'Sreemantham', path: '/maternity-photoshoot/sreemantham' },
+    nextRoute: { label: 'Annaprasana', path: '/newborn-photoshoot/annaprasana' },
   },
+
   '/newborn-photoshoot/annaprasana': {
     slug: '/newborn-photoshoot/annaprasana',
-    eyebrow: 'Newborn · Milestone Ceremony',
-    titleMain: 'Annaprasana',
-    titleMuted: 'blessings & first smiles',
-    subtitle:
-      'Honor your baby’s auspicious first taste of rice with crisp candid coverage of every ritual, traditional silver vessels, and joyful family embraces.',
+    eyebrow: 'Newborn · Annaprasana',
+    pageTitle: 'Annaprasana First Feeding Milestones',
+    idealTimeHeading: 'Ideal Time: 6th Month First Solid Food Ceremony',
+    description:
+      'Celebrate your baby’s sacred Annaprasana ritual with joyful candid photography, traditional silver vessel details, and loving family portraits.',
     packageId: 'newborn',
-    idealWindow: '6th month',
-    duration: '2.5 – 3 hrs coverage',
-    deliverables: '50+ edited portraits',
-    heroImage: '/images/pricing-baby-macro.jpg',
-    secondaryImage: '/images/pricing-newborn-sleep.jpg',
-    highlights: [
-      'Traditional ceremony coverage at home, temple, or venue',
-      'Dedicated baby solo portraits in ethnic silk attire',
-      'Grandparents, parents & sibling group heirloom frames',
-      'Express preview highlights delivered within 48 hours',
+    gallerySections: [
+      {
+        title: 'Annaprasana Portraits & Milestones',
+        photos: [
+          NEWBORN_SECTION_A[5],
+          NEWBORN_SECTION_A[2],
+          NEWBORN_SECTION_A[7],
+          NEWBORN_SECTION_A[0],
+          NEWBORN_SECTION_A[6],
+          NEWBORN_SECTION_A[3],
+          NEWBORN_SECTION_A[1],
+          NEWBORN_SECTION_A[4],
+        ],
+      },
+      { title: 'Heirloom Family Frames', photos: STUDIO_HIGHLIGHTS },
     ],
-    parentRoute: { label: 'Newborn Baby Photoshoot', path: '/newborn-photoshoot' },
+    faqs: [
+      {
+        question: 'Can we book Annaprasana coverage at home or temple?',
+        answer:
+          'Yes! We photograph Annaprasana ceremonies at family homes, temples, and function venues, plus solo portraits in traditional pattu attire.',
+      },
+      {
+        question: 'When will we receive our sneak-peek photos?',
+        answer:
+          'We deliver 5–8 edited preview portraits within 48 hours so you can share the milestone with family right away.',
+      },
+    ],
+    prevRoute: { label: 'Newborn Baby Photoshoot', path: '/newborn-photoshoot' },
+    nextRoute: { label: 'Pre-Birthday Photoshoot', path: '/pre-birthday-photoshoot' },
   },
+
   '/pre-birthday-photoshoot': {
     slug: '/pre-birthday-photoshoot',
     eyebrow: 'Pre-Birthday Photoshoot',
-    titleMain: 'Almost one —',
-    titleMuted: 'playful studio stories',
-    subtitle:
-      'Celebrate eleven wonderful months of giggles, curious crawls, and cake-smash fun with custom-styled studio backdrops designed for your little star.',
+    pageTitle: 'Almost One — Playful Studio Stories',
+    idealTimeHeading: 'Ideal Time: 10 – 11.5 Months Old',
+    description:
+      'Capture curious crawls, big toothless grins, and custom cake-smash fun ahead of your baby’s first birthday celebration.',
     packageId: 'mini',
-    idealWindow: 'Months 10 – 11.5',
-    duration: '90 min themed set',
-    deliverables: '35 joyful portraits',
-    heroImage: '/images/pricing-newborn-sleep.jpg',
-    secondaryImage: '/images/hero-newborn.jpg',
-    highlights: [
-      '2 bespoke themed backdrops + custom balloon & floral styling',
-      'Optional creamy pastel cake-smash & warm bubble-bath splash',
-      'Matching studio outfits & heirloom wooden props included',
-      'High-resolution digital invite frames ready for your party',
+    subRoutes: [
+      { label: 'Baby Boy Sets', path: '/pre-birthday-photoshoot/baby-boy' },
+      { label: 'Baby Girl Sets', path: '/pre-birthday-photoshoot/baby-girl' },
     ],
-    relatedRoutes: [
+    gallerySections: [
       {
-        label: 'Baby Boy',
-        path: '/pre-birthday-photoshoot/baby-boy',
-        description:
-          'Sage woodland, hot-air balloon & classic linen pre-birthday themes for boys.',
-        image: '/images/pricing-newborn-sleep.jpg',
+        title: 'Pre-Birthday & Cake Smash Portraits',
+        photos: [
+          NEWBORN_SECTION_A[2],
+          NEWBORN_SECTION_A[5],
+          NEWBORN_SECTION_A[0],
+          NEWBORN_SECTION_A[7],
+          NEWBORN_SECTION_A[3],
+          NEWBORN_SECTION_A[1],
+          NEWBORN_SECTION_A[4],
+          NEWBORN_SECTION_A[6],
+        ],
+      },
+      { title: 'Studio Props & Backdrops', photos: STUDIO_HIGHLIGHTS },
+    ],
+    faqs: [
+      {
+        question: 'How early before the 1st birthday should we shoot?',
+        answer:
+          'Book 3–4 weeks before the birthday party so your edited portraits are ready for invitations, welcome boards, and slideshows.',
       },
       {
-        label: 'Baby Girl',
-        path: '/pre-birthday-photoshoot/baby-girl',
-        description:
-          'Blush floral arches, soft tulle tutus & whimsical garden themes for girls.',
-        image: '/images/pricing-baby-macro.jpg',
+        question: 'Do you provide themed outfits and cake-smash backdrops?',
+        answer:
+          'Yes! Each pre-birthday session includes two curated themes plus matching outfits and props for both baby boys and baby girls.',
       },
     ],
+    prevRoute: { label: 'Annaprasana', path: '/newborn-photoshoot/annaprasana' },
+    nextRoute: { label: 'Baby Boy', path: '/pre-birthday-photoshoot/baby-boy' },
   },
+
   '/pre-birthday-photoshoot/baby-boy': {
     slug: '/pre-birthday-photoshoot/baby-boy',
     eyebrow: 'Pre-Birthday · Baby Boy',
-    titleMain: 'Little explorer',
-    titleMuted: 'themes for baby boy',
-    subtitle:
-      'Soft sage, warm oat, sky blue, and playful storybook props crafted for joyful baby boy portraits before his very first birthday.',
+    pageTitle: 'Little Explorer Themes for Baby Boy',
+    idealTimeHeading: 'Ideal Time: 10 – 11.5 Months Old',
+    description:
+      'Soft sage woodland sets, hot-air balloons, classic linen rompers, and pastel cake-smash backdrops tailored for baby boy milestones.',
     packageId: 'mini',
-    idealWindow: 'Months 10 – 11.5',
-    duration: '90 min studio',
-    deliverables: '35 retouched frames',
-    heroImage: '/images/pricing-newborn-sleep.jpg',
-    secondaryImage: '/images/hero-newborn.jpg',
-    highlights: [
-      'Vintage wicker hot-air balloon & woodland storybook sets',
-      'Linen rompers, knit suspenders & tiny crown accessories',
-      'Clean pastel cake-smash + warm milk-bath finale',
-      'Ready-to-print birthday welcome board portrait included',
-    ],
-    parentRoute: { label: 'Pre-Birthday Photoshoot', path: '/pre-birthday-photoshoot' },
-    relatedRoutes: [
+    subRoutes: [{ label: 'See Baby Girl Sets', path: '/pre-birthday-photoshoot/baby-girl' }],
+    gallerySections: [
       {
-        label: 'Baby Girl Themes',
-        path: '/pre-birthday-photoshoot/baby-girl',
-        description: 'Explore our blush floral & fairy-tale tulle sets for baby girls.',
-        image: '/images/pricing-baby-macro.jpg',
+        title: 'Baby Boy Studio Portraits',
+        photos: [
+          NEWBORN_SECTION_A[0],
+          NEWBORN_SECTION_A[1],
+          NEWBORN_SECTION_A[3],
+          NEWBORN_SECTION_A[5],
+          NEWBORN_SECTION_A[2],
+          NEWBORN_SECTION_A[4],
+          NEWBORN_SECTION_A[6],
+          NEWBORN_SECTION_A[7],
+        ],
+      },
+      { title: 'Props, Linen & Cake Smash', photos: STUDIO_HIGHLIGHTS },
+    ],
+    faqs: [
+      {
+        question: 'What themes are popular for Baby Boy pre-birthday shoots?',
+        answer:
+          'Our most requested themes are Hot-Air Balloon Explorer, Sage Woodland Prince, Classic Vintage Car, and Minimalist Linen Cake Smash.',
+      },
+      {
+        question: 'Are outfits provided for baby boys?',
+        answer:
+          'Yes—knit suspenders, linen rompers, bowties, and soft knitted crowns are included in studio sizes 6–18 months.',
       },
     ],
+    prevRoute: { label: 'Pre-Birthday Photoshoot', path: '/pre-birthday-photoshoot' },
+    nextRoute: { label: 'Baby Girl', path: '/pre-birthday-photoshoot/baby-girl' },
   },
+
   '/pre-birthday-photoshoot/baby-girl': {
     slug: '/pre-birthday-photoshoot/baby-girl',
     eyebrow: 'Pre-Birthday · Baby Girl',
-    titleMain: 'Blush petals &',
-    titleMuted: 'fairy-tale baby girl sets',
-    subtitle:
-      'Delicate rose arches, pastel silk dresses, floral swings, and dreamy golden studio light celebrating your little princess turning one.',
+    pageTitle: 'Blush Petals & Fairy-Tale Baby Girl Sets',
+    idealTimeHeading: 'Ideal Time: 10 – 11.5 Months Old',
+    description:
+      'Handcrafted blush rose arches, pastel silk dresses, floral swings, and dreamy golden studio light celebrating your little girl turning one.',
     packageId: 'mini',
-    idealWindow: 'Months 10 – 11.5',
-    duration: '90 min studio',
-    deliverables: '35 retouched frames',
-    heroImage: '/images/pricing-baby-macro.jpg',
-    secondaryImage: '/images/maternity-bump.jpg',
-    highlights: [
-      'Handcrafted blush rose arch & floral crescent moon set',
-      'Couture pastel tulle dresses & dainty floral headbands',
-      'Buttercream pastel cake-smash + petal bubble-bath splash',
-      'Print-ready birthday invitation portrait delivered early',
-    ],
-    parentRoute: { label: 'Pre-Birthday Photoshoot', path: '/pre-birthday-photoshoot' },
-    relatedRoutes: [
+    subRoutes: [{ label: 'See Baby Boy Sets', path: '/pre-birthday-photoshoot/baby-boy' }],
+    gallerySections: [
       {
-        label: 'Baby Boy Themes',
-        path: '/pre-birthday-photoshoot/baby-boy',
-        description: 'Explore our woodland & hot-air balloon sets for baby boys.',
-        image: '/images/pricing-newborn-sleep.jpg',
+        title: 'Baby Girl Studio Portraits',
+        photos: [
+          NEWBORN_SECTION_A[7],
+          NEWBORN_SECTION_A[2],
+          NEWBORN_SECTION_A[4],
+          MATERNITY_SECTION_A[0],
+          NEWBORN_SECTION_A[5],
+          NEWBORN_SECTION_A[3],
+          NEWBORN_SECTION_A[0],
+          NEWBORN_SECTION_A[6],
+        ],
+      },
+      { title: 'Floral Arches & Tulle Wardrobe', photos: STUDIO_HIGHLIGHTS },
+    ],
+    faqs: [
+      {
+        question: 'What outfits and headbands are included for Baby Girl?',
+        answer:
+          'Our studio features blush tulle dresses, floral lace rompers, pearl crowns, and handmade flower headbands tailored for 1-year-olds.',
+      },
+      {
+        question: 'Can we add a floral milk bath after the cake smash?',
+        answer:
+          'Yes! Warm chamomile & rose-petal tub splashes are a parent favorite and keep clean-up fun and tear-free.',
       },
     ],
+    prevRoute: { label: 'Baby Boy', path: '/pre-birthday-photoshoot/baby-boy' },
+    nextRoute: { label: 'Birthday Shoots', path: '/birthday-shoots' },
   },
+
   '/birthday-shoots': {
     slug: '/birthday-shoots',
     eyebrow: 'Birthday Shoots',
-    titleMain: 'Milestone birthdays',
-    titleMuted: 'full of laughter & wonder',
-    subtitle:
-      'Whether an intimate first birthday gathering or a grand themed celebration, we capture every candle wish, joyful clap, and family hug.',
+    pageTitle: 'Milestone Birthdays Full of Wonder',
+    idealTimeHeading: 'Ideal Time: 1st Birthday & Annual Milestones',
+    description:
+      'From intimate cake cuttings to grand family birthday celebrations, we preserve every joyful laugh, decor detail, and loving hug.',
     packageId: 'newborn',
-    idealWindow: '1st Birthday & Beyond',
-    duration: '2 – 4 hrs studio / venue',
-    deliverables: '75+ edited memories',
-    heroImage: '/images/hero-newborn.jpg',
-    secondaryImage: '/images/pricing-baby-macro.jpg',
-    highlights: [
-      'Studio milestone portraits + live birthday event storytelling',
-      'Pre-event solo & family portraits before guests arrive',
-      'Cake cutting, decor details & candid guest emotions',
-      'Custom heirloom album & full-resolution digital archive',
-    ],
-    relatedRoutes: [
+    subRoutes: [{ label: 'Pre-Birthday Photoshoot', path: '/pre-birthday-photoshoot' }],
+    gallerySections: [
       {
-        label: 'Pre-Birthday Photoshoot',
-        path: '/pre-birthday-photoshoot',
-        description:
-          'Book a themed pre-birthday session ahead of the party for invites and welcome boards.',
-        image: '/images/pricing-newborn-sleep.jpg',
+        title: 'Birthday Celebration Portraits',
+        photos: [
+          NEWBORN_SECTION_A[5],
+          NEWBORN_SECTION_A[0],
+          MATERNITY_SECTION_A[6],
+          NEWBORN_SECTION_A[2],
+          NEWBORN_SECTION_A[7],
+          NEWBORN_SECTION_A[4],
+          NEWBORN_SECTION_A[6],
+          NEWBORN_SECTION_A[1],
+        ],
+      },
+      { title: 'Studio & Event Highlights', photos: STUDIO_HIGHLIGHTS },
+    ],
+    faqs: [
+      {
+        question: 'Do you cover both birthday parties and studio birthday portraits?',
+        answer:
+          'Yes—we offer dedicated studio milestone portraits as well as full event photography coverage at party venues.',
+      },
+      {
+        question: 'How many edited photos do we receive?',
+        answer:
+          'Studio birthday sessions include 35–45 retouched portraits, while event coverage delivers 75+ curated high-resolution memories.',
       },
     ],
+    prevRoute: { label: 'Baby Girl', path: '/pre-birthday-photoshoot/baby-girl' },
+    nextRoute: { label: 'Maternity Photoshoot', path: '/maternity-photoshoot' },
   },
 };
