@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import { ChevronDown, Mail, MapPin, Menu, Phone, Share2, X } from 'lucide-react';
+import { Camera, ChevronDown, Mail, MapPin, Menu, Phone, Share2, X } from 'lucide-react';
 import { BrandMark } from './BrandMark';
-import { cn } from './ui/Buttons';
+import { BadgePillButton, cn } from './ui/Buttons';
 
 interface NavbarProps {
   onBookClick: () => void;
@@ -154,13 +154,13 @@ export const Navbar: React.FC<NavbarProps> = ({ onBookClick, onGalleryClick }) =
               <Share2 className="h-4 w-4" />
             </button>
 
-            <button
-              type="button"
+            <BadgePillButton
               onClick={onBookClick}
-              className="hidden lg:inline-flex items-center justify-center rounded-[6px] bg-[#567E72] px-6 py-3 text-[13px] font-medium tracking-[0.02em] text-white shadow-[0_6px_18px_rgba(0,0,0,0.16)] transition-all duration-200 hover:bg-[#496D62] active:scale-[0.98] cursor-pointer"
+              icon={<Camera className="h-3.5 w-3.5" />}
+              className="hidden lg:inline-flex"
             >
-              Contact Us
-            </button>
+              Book Now
+            </BadgePillButton>
 
             {/* Mobile Hamburger + MENU label matching thekidsphotos */}
             <button
@@ -197,16 +197,18 @@ export const Navbar: React.FC<NavbarProps> = ({ onBookClick, onGalleryClick }) =
                   {item.hasChevron && <ChevronDown className="h-3.5 w-3.5 opacity-60" />}
                 </button>
               ))}
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileOpen(false);
-                  onBookClick();
-                }}
-                className="mt-2 w-full rounded-[6px] bg-[#567E72] py-3 text-center text-xs font-medium tracking-[0.04em] text-white"
-              >
-                Contact Us
-              </button>
+              <div className="pt-2">
+                <BadgePillButton
+                  onClick={() => {
+                    setMobileOpen(false);
+                    onBookClick();
+                  }}
+                  icon={<Camera className="h-3.5 w-3.5" />}
+                  className="w-full justify-between"
+                >
+                  Book Now
+                </BadgePillButton>
+              </div>
             </div>
           </div>
         )}
