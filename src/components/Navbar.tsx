@@ -81,24 +81,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onBookClick, onGalleryClick }) =
             : 'bg-gradient-to-b from-black/40 via-black/15 to-transparent py-4 lg:py-5'
         )}
       >
-        <div className="mx-auto flex max-w-[1360px] items-center justify-between px-5 sm:px-8 lg:px-10">
-          {/* Left: Logo + Desktop Single-Row Nav */}
-          <div className="flex items-center gap-8 xl:gap-10">
-            <a
-              href="#home"
-              onClick={(e) => {
-                e.preventDefault();
-                handleNavClick('home');
-              }}
-              className={cn(
-                'inline-flex items-center rounded-2xl transition-all duration-300 focus:outline-none',
-                !scrolled && 'bg-white/85 px-2.5 py-1 shadow-sm backdrop-blur-md'
-              )}
-            >
-              <BrandMark size="md" />
-            </a>
-
-            <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-7">
+        <div className="mx-auto grid max-w-[1360px] grid-cols-[1fr_auto_1fr] items-center px-5 sm:px-8 lg:px-10">
+          {/* Left: Desktop Single-Row Nav (empty balance spacer on mobile) */}
+          <div className="flex items-center justify-start">
+            <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-5 xl:gap-7">
               {NAV_ITEMS.map((item) => {
                 const isActive = activeId === item.id;
                 return (
@@ -106,11 +92,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onBookClick, onGalleryClick }) =
                     key={item.id}
                     onClick={() => handleNavClick(item.id)}
                     className={cn(
-                      'group relative inline-flex items-center gap-1 py-1.5 text-[12.5px] font-medium tracking-[0.08em] transition-colors cursor-pointer',
-                      scrolled ? 'text-[#231112]' : 'text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.45)]'
+                      'group relative inline-flex items-center gap-1 py-1.5 text-[12px] font-medium tracking-[0.08em] transition-colors cursor-pointer',
+                      scrolled ? 'text-[#231112]' : 'text-white drop-shadow-[0_1px_4px_rgba(0,0,0,0.5)]'
                     )}
                   >
-                    {/* Top & bottom animated bars matching thekidsphotos hover effect */}
                     <span
                       aria-hidden="true"
                       className={cn(
@@ -135,8 +120,27 @@ export const Navbar: React.FC<NavbarProps> = ({ onBookClick, onGalleryClick }) =
             </nav>
           </div>
 
+          {/* Center: Transparent Logo (no white background box) */}
+          <div className="flex items-center justify-center">
+            <a
+              href="#home"
+              onClick={(e) => {
+                e.preventDefault();
+                handleNavClick('home');
+              }}
+              className="inline-flex items-center justify-center focus:outline-none transition-transform duration-300 hover:scale-[1.03]"
+            >
+              <BrandMark
+                size="md"
+                className={cn(
+                  !scrolled && 'drop-shadow-[0_2px_10px_rgba(255,255,255,0.65)]'
+                )}
+              />
+            </a>
+          </div>
+
           {/* Right: Share + Sage-Green Contact Us CTA (Desktop) & MENU Trigger (Mobile) */}
-          <div className="flex items-center gap-5">
+          <div className="flex items-center justify-end gap-5">
             <button
               type="button"
               onClick={handleShare}
