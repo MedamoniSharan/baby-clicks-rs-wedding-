@@ -15,19 +15,19 @@ const GALLERY_ITEMS = [
     subtitle: 'Hand-knitted oatmeal wrap in soft blush light',
   },
   {
-    src: '/images/maternity-bump.jpg',
-    title: 'Motherhood Glow · Week 34',
-    subtitle: 'Draped rose silk silhouette, backlit studio',
+    src: '/images/stock/sreemantham-saree.jpg',
+    title: 'Sreemantham Blessings',
+    subtitle: 'Traditional silk saree & floral heirloom portrait',
   },
   {
-    src: '/images/pricing-newborn-sleep.jpg',
+    src: '/images/stock/newborn-blush-wrap.jpg',
     title: 'Quiet Slumber · Day 9',
-    subtitle: 'Organic cashmere & heirloom linen bonnet',
+    subtitle: 'Blush-cream knit wrap & cozy window light',
   },
   {
-    src: '/images/pricing-maternity-hands.jpg',
-    title: 'Gentle Promise · Week 32',
-    subtitle: 'Minimalist ivory linen maternity portrait',
+    src: '/images/stock/baby-girl-cakesmash.jpg',
+    title: 'First Birthday Cake Smash',
+    subtitle: 'Pastel tulle dress & playful birthday studio set',
   },
 ];
 
@@ -78,7 +78,7 @@ export const GalleryModal: React.FC<GalleryModalProps> = ({
                 <img
                   src={item.src}
                   alt={item.title}
-                  className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                  className="h-full w-full object-cover object-[50%_20%] transition-transform duration-700 ease-out group-hover:scale-105"
                 />
               </div>
               <div className="p-4">

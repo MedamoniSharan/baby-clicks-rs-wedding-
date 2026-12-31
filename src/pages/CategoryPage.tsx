@@ -143,7 +143,7 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({
                       src={photo.src}
                       alt={photo.alt}
                       loading="lazy"
-                      className="block h-full w-full rounded-none object-cover"
+                      className="block h-full w-full rounded-none object-cover object-[50%_22%]"
                     />
                   </button>
                 ))}

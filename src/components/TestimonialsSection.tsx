@@ -6,7 +6,7 @@ const TESTIMONIALS = [
       'My favorite keepsake is the tiny detail shots of his fingers. I know these frames will mean everything years from now.',
     name: 'Olivia Morgans',
     meta: 'Newborn · Day 7',
-    avatar: '/images/maternity-bump.jpg',
+    avatar: '/images/stock/indian-mom-baby.jpg',
     parallax: '-0.12',
     positionClass: 'md:mx-auto md:max-w-[380px]',
   },
@@ -15,7 +15,7 @@ const TESTIMONIALS = [
       "I never thought I'd treasure maternity portraits this much. The studio was so warm and calm—it made me feel luminous.",
     name: 'Sofia Durtwood',
     meta: 'First-time mom',
-    avatar: '/images/pricing-maternity-hands.jpg',
+    avatar: '/images/stock/sreemantham-saree.jpg',
     parallax: '0.1',
     positionClass: 'md:mr-auto md:max-w-[370px]',
   },
@@ -24,7 +24,7 @@ const TESTIMONIALS = [
       'Our newborn slept soundly the entire morning. Every photo feels like fine art—gentle, unforced, and timelessly soft.',
     name: 'Emma Corbyn',
     meta: 'Maternity · Week 31',
-    avatar: '/images/pricing-newborn-sleep.jpg',
+    avatar: '/images/stock/maternity-blue-gown.jpg',
     parallax: '-0.06',
     positionClass: 'md:ml-auto md:max-w-[370px]',
   },
@@ -50,19 +50,19 @@ export const TestimonialsSection: React.FC = () => {
           <div className="flex items-center gap-3">
             <div className="flex -space-x-2">
               <img
-                src="/images/maternity-bump.jpg"
+                src="/images/stock/indian-mom-baby.jpg"
                 alt="Parent review"
-                className="h-7 w-7 rounded-full border-2 border-white object-cover"
+                className="h-7 w-7 rounded-full border-2 border-white object-cover object-top"
               />
               <img
-                src="/images/pricing-maternity-hands.jpg"
+                src="/images/stock/sreemantham-saree.jpg"
                 alt="Parent review"
-                className="h-7 w-7 rounded-full border-2 border-white object-cover"
+                className="h-7 w-7 rounded-full border-2 border-white object-cover object-top"
               />
               <img
-                src="/images/pricing-newborn-sleep.jpg"
+                src="/images/stock/maternity-blue-gown.jpg"
                 alt="Parent review"
-                className="h-7 w-7 rounded-full border-2 border-white object-cover"
+                className="h-7 w-7 rounded-full border-2 border-white object-cover object-top"
               />
               <span className="flex h-7 items-center justify-center rounded-full border-2 border-white bg-[#FCE8EE] px-2 text-[10px] font-semibold text-[#A25369]">
                 +1,020

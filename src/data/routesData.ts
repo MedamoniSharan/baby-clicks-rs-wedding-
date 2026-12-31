@@ -83,113 +83,119 @@ export interface CategoryPageContent {
   subRoutes?: { label: string; path: string }[];
 }
 
-const NEWBORN_SECTION_A: GalleryPhoto[] = [
-  {
-    src: '/images/gallery/nb-1.jpg',
+const PHOTO_POOL = {
+  heroNewborn: {
+    src: '/images/hero-newborn.jpg',
     fullSrc: '/images/hero-newborn.jpg',
     alt: 'Parent hands cradling sleeping newborn in knit swaddle',
   },
-  {
+  newbornBlushWrap: {
+    src: '/images/stock/newborn-blush-wrap.jpg',
+    fullSrc: '/images/stock/newborn-blush-wrap.jpg',
+    alt: 'Sleeping newborn baby wrapped in soft blush-cream knitwear',
+  },
+  newbornBlueKnit: {
+    src: '/images/stock/newborn-blue-knit.jpg',
+    fullSrc: '/images/stock/newborn-blue-knit.jpg',
+    alt: 'Close-up of peacefully sleeping newborn in soft knit beanie',
+  },
+  newbornBw: {
     src: '/images/gallery/nb-2-bw.jpg',
     fullSrc: '/images/pricing-newborn-sleep.jpg',
     alt: 'Fine-art monochrome portrait of sleeping newborn',
   },
-  {
+  newbornMacro: {
     src: '/images/gallery/nb-3-face.jpg',
     fullSrc: '/images/pricing-baby-macro.jpg',
-    alt: 'Macro close-up of sleeping newborn cheek and lips',
+    alt: 'Macro portrait of sleeping newborn cheeks and tiny lips',
   },
-  {
-    src: '/images/gallery/nb-6-mother.jpg',
-    fullSrc: '/images/footer-video-poster.jpg',
-    alt: 'Loving mother holding newborn by sunlit window',
-  },
-  {
+  newbornHands: {
     src: '/images/gallery/nb-4-hands.jpg',
     fullSrc: '/images/hero-newborn.jpg',
-    alt: 'Delicate hands holding baby wrapped in oatmeal knit',
+    alt: 'Tender parent hands cradling oatmeal knit swaddle',
   },
-  {
-    src: '/images/gallery/nb-5-mirror.jpg',
-    fullSrc: '/images/pricing-newborn-sleep.jpg',
-    alt: 'Newborn nestled among soft blush rose petals',
+  motherWindow: {
+    src: '/images/footer-video-poster.jpg',
+    fullSrc: '/images/footer-video-poster.jpg',
+    alt: 'Loving mother holding baby in soft sunlit studio window',
   },
-  {
+  motherBw: {
     src: '/images/gallery/nb-7-mother-bw.jpg',
     fullSrc: '/images/footer-video-poster.jpg',
-    alt: 'Timeless black and white mother and baby portrait',
+    alt: 'Classic black and white mother and infant embrace',
   },
-  {
-    src: '/images/gallery/nb-8-rosy.jpg',
-    fullSrc: '/images/pricing-baby-macro.jpg',
-    alt: 'Rosy warm-light portrait of sleeping infant',
-  },
-];
-
-const MATERNITY_SECTION_A: GalleryPhoto[] = [
-  {
-    src: '/images/gallery/mat-1.jpg',
+  maternityBlush: {
+    src: '/images/maternity-bump.jpg',
     fullSrc: '/images/maternity-bump.jpg',
     alt: 'Expectant mother in flowing blush silk maternity gown',
   },
-  {
+  maternityBlue: {
+    src: '/images/stock/maternity-blue-gown.jpg',
+    fullSrc: '/images/stock/maternity-blue-gown.jpg',
+    alt: 'Expectant mother in flowing royal blue gown in golden hour light',
+  },
+  maternityRed: {
+    src: '/images/stock/maternity-red-dress.jpg',
+    fullSrc: '/images/stock/maternity-red-dress.jpg',
+    alt: 'Pregnant mother in flowing crimson dress cradling baby bump',
+  },
+  maternityHands: {
+    src: '/images/pricing-maternity-hands.jpg',
+    fullSrc: '/images/pricing-maternity-hands.jpg',
+    alt: 'Mother hands gently resting on baby bump',
+  },
+  maternityBw: {
     src: '/images/gallery/mat-2-bw.jpg',
     fullSrc: '/images/maternity-bump.jpg',
     alt: 'Classic monochrome maternity silhouette portrait',
   },
-  {
-    src: '/images/gallery/mat-3-hands.jpg',
-    fullSrc: '/images/pricing-maternity-hands.jpg',
-    alt: 'Expectant mother hands gently resting on baby bump',
+  sreemanthamSaree: {
+    src: '/images/stock/sreemantham-saree.jpg',
+    fullSrc: '/images/stock/sreemantham-saree.jpg',
+    alt: 'Expectant mother in ornate purple silk saree for Sreemantham ceremony',
   },
-  {
-    src: '/images/gallery/mat-4-silk.jpg',
-    fullSrc: '/images/maternity-bump.jpg',
-    alt: 'Draped pastel chiffon maternity studio portrait',
+  indianMomBaby: {
+    src: '/images/stock/indian-mom-baby.jpg',
+    fullSrc: '/images/stock/indian-mom-baby.jpg',
+    alt: 'Smiling mother in maroon traditional saree holding baby in festive attire',
   },
-  {
-    src: '/images/gallery/mat-5-drape.jpg',
-    fullSrc: '/images/pricing-maternity-hands.jpg',
-    alt: 'Soft window-lit close-up of silk maternity gown',
+  infantYellowKnit: {
+    src: '/images/stock/infant-yellow-knit.jpg',
+    fullSrc: '/images/stock/infant-yellow-knit.jpg',
+    alt: 'Joyful 6-month-old baby smiling in cozy yellow sweater',
   },
-  {
-    src: '/images/gallery/mat-6-bw.jpg',
-    fullSrc: '/images/pricing-maternity-hands.jpg',
-    alt: 'Editorial black and white maternity hands detail',
+  infantOliveOveralls: {
+    src: '/images/stock/infant-olive-overalls.jpg',
+    fullSrc: '/images/stock/infant-olive-overalls.jpg',
+    alt: 'Smiling baby sitting happily in olive overalls in warm daylight',
   },
-  {
-    src: '/images/gallery/nb-6-mother.jpg',
-    fullSrc: '/images/footer-video-poster.jpg',
-    alt: 'Mother holding baby in warm golden studio light',
+  babyBoyBalloons: {
+    src: '/images/stock/baby-boy-balloons.jpg',
+    fullSrc: '/images/stock/baby-boy-balloons.jpg',
+    alt: 'Laughing toddler boy surrounded by pastel blue balloons and teddy prop',
   },
-  {
-    src: '/images/gallery/nb-1.jpg',
-    fullSrc: '/images/hero-newborn.jpg',
-    alt: 'First days after maternity—newborn in knit swaddle',
+  babyBoySuspenders: {
+    src: '/images/stock/baby-boy-suspenders.jpg',
+    fullSrc: '/images/stock/baby-boy-suspenders.jpg',
+    alt: 'Playful toddler boy in suspenders and bow tie holding balloons',
   },
-];
+  babyGirlCakesmash: {
+    src: '/images/stock/baby-girl-cakesmash.jpg',
+    fullSrc: '/images/stock/baby-girl-cakesmash.jpg',
+    alt: 'Happy baby girl in pink tulle dress celebrating first birthday cake smash',
+  },
+  babyGirlLavender: {
+    src: '/images/stock/baby-girl-lavender.jpg',
+    fullSrc: '/images/stock/baby-girl-lavender.jpg',
+    alt: 'Toddler girl in ruffled lavender dress behind birthday cake',
+  },
+};
 
 const STUDIO_HIGHLIGHTS: GalleryPhoto[] = [
-  {
-    src: '/images/gallery/nb-1.jpg',
-    fullSrc: '/images/hero-newborn.jpg',
-    alt: 'Baby Clicks Studio natural blush floral setup',
-  },
-  {
-    src: '/images/gallery/mat-1.jpg',
-    fullSrc: '/images/maternity-bump.jpg',
-    alt: 'Complimentary silk couture maternity wardrobe',
-  },
-  {
-    src: '/images/gallery/nb-3-face.jpg',
-    fullSrc: '/images/pricing-baby-macro.jpg',
-    alt: 'Warm 26°C newborn cozy posing session',
-  },
-  {
-    src: '/images/gallery/mat-3-hands.jpg',
-    fullSrc: '/images/pricing-maternity-hands.jpg',
-    alt: 'Soft daylight portrait window setup',
-  },
+  PHOTO_POOL.heroNewborn,
+  PHOTO_POOL.maternityBlush,
+  PHOTO_POOL.newbornBlushWrap,
+  PHOTO_POOL.babyGirlCakesmash,
 ];
 
 export const CATEGORY_PAGES: Record<string, CategoryPageContent> = {
@@ -203,7 +209,19 @@ export const CATEGORY_PAGES: Record<string, CategoryPageContent> = {
     packageId: 'maternity',
     subRoutes: [{ label: 'Sreemantham Ceremony', path: '/maternity-photoshoot/sreemantham' }],
     gallerySections: [
-      { title: 'Signature Maternity Portraits', photos: MATERNITY_SECTION_A },
+      {
+        title: 'Signature Maternity Portraits',
+        photos: [
+          PHOTO_POOL.maternityBlush,
+          PHOTO_POOL.maternityBlue,
+          PHOTO_POOL.maternityRed,
+          PHOTO_POOL.sreemanthamSaree,
+          PHOTO_POOL.maternityHands,
+          PHOTO_POOL.maternityBw,
+          PHOTO_POOL.indianMomBaby,
+          PHOTO_POOL.motherWindow,
+        ],
+      },
       { title: 'Baby Clicks Studio Wardrobe & Light', photos: STUDIO_HIGHLIGHTS },
     ],
     faqs: [
@@ -239,14 +257,14 @@ export const CATEGORY_PAGES: Record<string, CategoryPageContent> = {
       {
         title: 'Sreemantham & Traditional Portraits',
         photos: [
-          MATERNITY_SECTION_A[2],
-          MATERNITY_SECTION_A[0],
-          MATERNITY_SECTION_A[4],
-          MATERNITY_SECTION_A[3],
-          MATERNITY_SECTION_A[1],
-          MATERNITY_SECTION_A[5],
-          MATERNITY_SECTION_A[6],
-          MATERNITY_SECTION_A[7],
+          PHOTO_POOL.sreemanthamSaree,
+          PHOTO_POOL.indianMomBaby,
+          PHOTO_POOL.maternityRed,
+          PHOTO_POOL.maternityBlush,
+          PHOTO_POOL.maternityBlue,
+          PHOTO_POOL.maternityHands,
+          PHOTO_POOL.maternityBw,
+          PHOTO_POOL.motherWindow,
         ],
       },
       { title: 'Family Rituals & Silk Details', photos: STUDIO_HIGHLIGHTS },
@@ -277,7 +295,19 @@ export const CATEGORY_PAGES: Record<string, CategoryPageContent> = {
     packageId: 'newborn',
     subRoutes: [{ label: 'Annaprasana Ceremony', path: '/newborn-photoshoot/annaprasana' }],
     gallerySections: [
-      { title: 'Signature Newborn Portraits', photos: NEWBORN_SECTION_A },
+      {
+        title: 'Signature Newborn Portraits',
+        photos: [
+          PHOTO_POOL.newbornBlushWrap,
+          PHOTO_POOL.heroNewborn,
+          PHOTO_POOL.newbornBlueKnit,
+          PHOTO_POOL.newbornBw,
+          PHOTO_POOL.newbornMacro,
+          PHOTO_POOL.newbornHands,
+          PHOTO_POOL.motherWindow,
+          PHOTO_POOL.motherBw,
+        ],
+      },
       { title: 'Tiny Details & Baby Clicks Studio', photos: STUDIO_HIGHLIGHTS },
     ],
     faqs: [
@@ -313,14 +343,14 @@ export const CATEGORY_PAGES: Record<string, CategoryPageContent> = {
       {
         title: 'Annaprasana Portraits & Milestones',
         photos: [
-          NEWBORN_SECTION_A[5],
-          NEWBORN_SECTION_A[2],
-          NEWBORN_SECTION_A[7],
-          NEWBORN_SECTION_A[0],
-          NEWBORN_SECTION_A[6],
-          NEWBORN_SECTION_A[3],
-          NEWBORN_SECTION_A[1],
-          NEWBORN_SECTION_A[4],
+          PHOTO_POOL.infantYellowKnit,
+          PHOTO_POOL.indianMomBaby,
+          PHOTO_POOL.infantOliveOveralls,
+          PHOTO_POOL.newbornBlushWrap,
+          PHOTO_POOL.newbornBlueKnit,
+          PHOTO_POOL.motherWindow,
+          PHOTO_POOL.heroNewborn,
+          PHOTO_POOL.motherBw,
         ],
       },
       { title: 'Heirloom Family Frames', photos: STUDIO_HIGHLIGHTS },
@@ -357,14 +387,14 @@ export const CATEGORY_PAGES: Record<string, CategoryPageContent> = {
       {
         title: 'Pre-Birthday & Cake Smash Portraits',
         photos: [
-          NEWBORN_SECTION_A[2],
-          NEWBORN_SECTION_A[5],
-          NEWBORN_SECTION_A[0],
-          NEWBORN_SECTION_A[7],
-          NEWBORN_SECTION_A[3],
-          NEWBORN_SECTION_A[1],
-          NEWBORN_SECTION_A[4],
-          NEWBORN_SECTION_A[6],
+          PHOTO_POOL.babyBoyBalloons,
+          PHOTO_POOL.babyGirlCakesmash,
+          PHOTO_POOL.babyBoySuspenders,
+          PHOTO_POOL.babyGirlLavender,
+          PHOTO_POOL.infantYellowKnit,
+          PHOTO_POOL.infantOliveOveralls,
+          PHOTO_POOL.indianMomBaby,
+          PHOTO_POOL.newbornBlushWrap,
         ],
       },
       { title: 'Studio Props & Backdrops', photos: STUDIO_HIGHLIGHTS },
@@ -391,21 +421,21 @@ export const CATEGORY_PAGES: Record<string, CategoryPageContent> = {
     pageTitle: 'Little Explorer Themes for Baby Boy',
     idealTimeHeading: 'Ideal Time: 10 – 11.5 Months Old',
     description:
-      'Soft sage woodland sets, hot-air balloons, classic linen rompers, and pastel cake-smash backdrops tailored for baby boy milestones.',
+      'Soft sage woodland sets, pastel blue balloons, classic linen suspenders, and playful cake-smash backdrops tailored for baby boy milestones.',
     packageId: 'mini',
     subRoutes: [{ label: 'See Baby Girl Sets', path: '/pre-birthday-photoshoot/baby-girl' }],
     gallerySections: [
       {
         title: 'Baby Boy Studio Portraits',
         photos: [
-          NEWBORN_SECTION_A[0],
-          NEWBORN_SECTION_A[1],
-          NEWBORN_SECTION_A[3],
-          NEWBORN_SECTION_A[5],
-          NEWBORN_SECTION_A[2],
-          NEWBORN_SECTION_A[4],
-          NEWBORN_SECTION_A[6],
-          NEWBORN_SECTION_A[7],
+          PHOTO_POOL.babyBoyBalloons,
+          PHOTO_POOL.babyBoySuspenders,
+          PHOTO_POOL.infantOliveOveralls,
+          PHOTO_POOL.newbornBlueKnit,
+          PHOTO_POOL.infantYellowKnit,
+          PHOTO_POOL.heroNewborn,
+          PHOTO_POOL.indianMomBaby,
+          PHOTO_POOL.newbornBw,
         ],
       },
       { title: 'Props, Linen & Cake Smash', photos: STUDIO_HIGHLIGHTS },
@@ -432,21 +462,21 @@ export const CATEGORY_PAGES: Record<string, CategoryPageContent> = {
     pageTitle: 'Blush Petals & Fairy-Tale Baby Girl Sets',
     idealTimeHeading: 'Ideal Time: 10 – 11.5 Months Old',
     description:
-      'Handcrafted blush rose arches, pastel silk dresses, floral swings, and dreamy golden studio light celebrating your little girl turning one.',
+      'Handcrafted blush rose arches, pastel tulle dresses, lavender cake smashes, and dreamy golden studio light celebrating your little girl turning one.',
     packageId: 'mini',
     subRoutes: [{ label: 'See Baby Boy Sets', path: '/pre-birthday-photoshoot/baby-boy' }],
     gallerySections: [
       {
         title: 'Baby Girl Studio Portraits',
         photos: [
-          NEWBORN_SECTION_A[7],
-          NEWBORN_SECTION_A[2],
-          NEWBORN_SECTION_A[4],
-          MATERNITY_SECTION_A[0],
-          NEWBORN_SECTION_A[5],
-          NEWBORN_SECTION_A[3],
-          NEWBORN_SECTION_A[0],
-          NEWBORN_SECTION_A[6],
+          PHOTO_POOL.babyGirlCakesmash,
+          PHOTO_POOL.babyGirlLavender,
+          PHOTO_POOL.infantYellowKnit,
+          PHOTO_POOL.newbornBlushWrap,
+          PHOTO_POOL.indianMomBaby,
+          PHOTO_POOL.maternityBlush,
+          PHOTO_POOL.newbornMacro,
+          PHOTO_POOL.motherWindow,
         ],
       },
       { title: 'Floral Arches & Tulle Wardrobe', photos: STUDIO_HIGHLIGHTS },
@@ -480,14 +510,14 @@ export const CATEGORY_PAGES: Record<string, CategoryPageContent> = {
       {
         title: 'Birthday Celebration Portraits',
         photos: [
-          NEWBORN_SECTION_A[5],
-          NEWBORN_SECTION_A[0],
-          MATERNITY_SECTION_A[6],
-          NEWBORN_SECTION_A[2],
-          NEWBORN_SECTION_A[7],
-          NEWBORN_SECTION_A[4],
-          NEWBORN_SECTION_A[6],
-          NEWBORN_SECTION_A[1],
+          PHOTO_POOL.babyGirlCakesmash,
+          PHOTO_POOL.babyBoyBalloons,
+          PHOTO_POOL.babyGirlLavender,
+          PHOTO_POOL.babyBoySuspenders,
+          PHOTO_POOL.indianMomBaby,
+          PHOTO_POOL.infantYellowKnit,
+          PHOTO_POOL.infantOliveOveralls,
+          PHOTO_POOL.motherWindow,
         ],
       },
       { title: 'Studio & Event Highlights', photos: STUDIO_HIGHLIGHTS },

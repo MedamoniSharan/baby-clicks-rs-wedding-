@@ -18,9 +18,9 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onSelectPackage 
           {/* Card 1: Full-bleed dreamy macro baby card with white overlay text & crisp white CTA */}
           <div className="reveal-up group relative flex min-h-[470px] flex-col justify-between overflow-hidden rounded-[28px] p-6 shadow-[0_24px_60px_-20px_rgba(145,74,94,0.28)]">
             <img
-              src="/images/pricing-baby-macro.jpg"
+              src="/images/stock/newborn-blush-wrap.jpg"
               alt="Close-up newborn baby sleeping peacefully"
-              className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+              className="absolute inset-0 h-full w-full object-cover object-[50%_28%] transition-transform duration-700 ease-out group-hover:scale-105"
             />
             <div
               aria-hidden="true"
@@ -111,9 +111,9 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onSelectPackage 
           {/* Card 3: Airy newborn sleep card with dark price & frosted bottom feature card */}
           <div className="reveal-up group relative flex min-h-[470px] flex-col justify-between overflow-hidden rounded-[28px] border border-[#F1E4E8] bg-[#FAF4F6] p-5 shadow-[0_24px_60px_-22px_rgba(35,17,18,0.12)]">
             <img
-              src="/images/pricing-newborn-sleep.jpg"
-              alt="Peaceful sleeping newborn baby in cream bonnet"
-              className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+              src="/images/stock/newborn-blue-knit.jpg"
+              alt="Peaceful sleeping newborn baby in soft knit beanie"
+              className="absolute inset-0 h-full w-full object-cover object-[50%_26%] transition-transform duration-700 ease-out group-hover:scale-105"
             />
             <div
               aria-hidden="true"

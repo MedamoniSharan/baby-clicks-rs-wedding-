@@ -19,14 +19,14 @@ const HERO_SLIDES = [
     objectPos: 'object-[50%_20%]',
   },
   {
-    src: '/images/pricing-newborn-sleep.jpg',
-    alt: 'Peaceful sleeping newborn portrait surrounded by soft petals',
+    src: '/images/stock/newborn-blush-wrap.jpg',
+    alt: 'Peaceful sleeping newborn portrait wrapped in blush-cream knitwear',
     objectPos: 'object-[50%_25%]',
   },
   {
-    src: '/images/pricing-maternity-hands.jpg',
-    alt: 'Mother hands gently cradling her baby bump in natural studio light',
-    objectPos: 'object-[50%_30%]',
+    src: '/images/stock/baby-girl-cakesmash.jpg',
+    alt: 'Happy baby girl celebrating first birthday cake smash at Baby Clicks Studio',
+    objectPos: 'object-[50%_20%]',
   },
 ];
 
