@@ -1,6 +1,9 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { Instagram } from 'lucide-react';
 import { BrandMark } from './BrandMark';
+
+const INSTAGRAM_URL = 'https://www.instagram.com/babyclicksstudio?evlk=d3FjNGJ4dTNwYWdk';
 
 interface FooterSectionProps {
   onOpenBooking: () => void;
@@ -262,6 +265,17 @@ export const FooterSection: React.FC<FooterSectionProps> = ({
                 className="whitespace-nowrap text-[13px] text-black no-underline transition-opacity hover:opacity-65"
               >
                 hello@babyclicksstudio.com
+              </a>
+            </li>
+            <li>
+              <a
+                href={INSTAGRAM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-[13.5px] text-black no-underline transition-opacity hover:opacity-65"
+              >
+                <Instagram className="h-4 w-4" />
+                <span>@babyclicksstudio</span>
               </a>
             </li>
           </ul>

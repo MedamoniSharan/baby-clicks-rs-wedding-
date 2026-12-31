@@ -1,9 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Camera, ChevronDown, Mail, MapPin, Menu, Phone, Share2, X } from 'lucide-react';
+import { Camera, ChevronDown, Instagram, Mail, MapPin, Menu, Phone, Share2, X } from 'lucide-react';
 import { BrandMark } from './BrandMark';
 import { BadgePillButton, cn } from './ui/Buttons';
 import { NAV_STRUCTURE } from '../data/routesData';
+
+const INSTAGRAM_URL = 'https://www.instagram.com/babyclicksstudio?evlk=d3FjNGJ4dTNwYWdk';
 
 interface NavbarProps {
   onBookClick: () => void;
@@ -93,8 +95,24 @@ export const Navbar: React.FC<NavbarProps> = ({ onBookClick, onGalleryClick }) =
               </Link>
             </div>
 
-            {/* Right: Share + 21st.dev Book Now Pill (Desktop) & MENU Trigger (Mobile) */}
-            <div className="flex items-center justify-end gap-4">
+            {/* Right: Instagram + Share + 21st.dev Book Now Pill (Desktop) & MENU Trigger (Mobile) */}
+            <div className="flex items-center justify-end gap-3 sm:gap-4">
+              <a
+                href={INSTAGRAM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                title="@babyclicksstudio on Instagram"
+                aria-label="Baby Clicks Studio on Instagram"
+                className={cn(
+                  'hidden lg:inline-flex items-center justify-center p-1.5 transition-opacity hover:opacity-75',
+                  useLightText
+                    ? 'text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.4)]'
+                    : 'text-[#231112]'
+                )}
+              >
+                <Instagram className="h-4 w-4" />
+              </a>
+
               <button
                 type="button"
                 onClick={handleShare}
@@ -315,14 +333,15 @@ export const Navbar: React.FC<NavbarProps> = ({ onBookClick, onGalleryClick }) =
           <MapPin className="h-3.5 w-3.5" />
           <span>GALLERY</span>
         </button>
-        <button
-          type="button"
-          onClick={onBookClick}
-          className="flex flex-col items-center justify-center gap-1 text-[9.5px] font-medium tracking-[0.08em] text-white/90 hover:text-white cursor-pointer"
+        <a
+          href={INSTAGRAM_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex flex-col items-center justify-center gap-1 text-[9.5px] font-medium tracking-[0.08em] text-white/90 hover:text-white"
         >
-          <Share2 className="h-3.5 w-3.5" />
-          <span>BOOK</span>
-        </button>
+          <Instagram className="h-3.5 w-3.5" />
+          <span>INSTA</span>
+        </a>
       </div>
     </>
   );
