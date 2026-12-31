@@ -15,7 +15,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     <section id="home" className="relative pt-28 sm:pt-32 overflow-hidden">
       {/* Centered Hero Copy */}
       <div className="relative z-20 mx-auto max-w-[820px] px-5 text-center">
-        <h1 className="hero-stagger text-[38px] sm:text-[52px] md:text-[56px] font-semibold leading-[1.06] tracking-[-0.035em] text-[#231112]">
+        <h1 className="hero-stagger text-[32px] sm:text-[52px] md:text-[56px] font-semibold leading-[1.08] tracking-[-0.035em] text-[#231112]">
           Newborn memories <span className="text-[#9A898B]">&amp; light,</span>
           <br />
           captured <span className="text-[#9A898B]">by Baby Clicks</span>
@@ -32,7 +32,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       </div>
 
       {/* Atmospheric Blush-Pink Parallax Canvas */}
-      <div className="relative mt-6 sm:mt-8 h-[480px] sm:h-[570px] md:h-[620px] w-full overflow-hidden blush-edge-fade">
+      <div className="relative mt-5 sm:mt-8 h-[330px] sm:h-[570px] md:h-[620px] w-full overflow-hidden blush-edge-fade">
         {/* Ambient Rose Radial Clouds (Deep Background Parallax Layer) */}
         <div
           data-parallax="0.18"
@@ -59,7 +59,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           data-parallax="-0.08"
           className="hero-photo-reveal relative mx-auto flex h-full max-w-[1040px] items-center justify-center px-4"
         >
-          <div className="relative h-[410px] sm:h-[500px] md:h-[540px] w-full max-w-[820px] overflow-hidden rounded-[40px]">
+          <div className="relative h-[290px] sm:h-[500px] md:h-[540px] w-full max-w-[820px] overflow-hidden rounded-[28px] sm:rounded-[40px]">
             <img
               src="/images/hero-newborn.jpg"
               alt="Tender hands cradling a sleeping newborn baby wrapped in cream knitwear"
@@ -77,8 +77,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           </div>
         </div>
 
-        {/* Floating UI Glass Cards Container */}
-        <div className="pointer-events-none absolute inset-0 mx-auto max-w-[1080px] px-4 sm:px-8">
+        {/* Floating UI Glass Cards Container (Tablet/Desktop overlay so mobile photo stays unobstructed) */}
+        <div className="pointer-events-none hidden sm:block absolute inset-0 mx-auto max-w-[1080px] px-4 sm:px-8">
           {/* Top-Left Soft Blurred Background Card */}
           <div
             data-parallax="-0.22"
@@ -188,6 +188,54 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   45 <span className="text-[11px] font-normal text-[#7D6C6E]">frames</span>
                 </span>
               </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Mobile Bento Strip for Hero Glass Cards (keeps mobile portrait 100% clear) */}
+      <div className="relative z-20 mx-auto -mt-4 grid max-w-[540px] grid-cols-2 gap-3 px-4 sm:hidden">
+        <div className="rounded-[20px] glass-card p-3.5">
+          <div className="flex items-center justify-between">
+            <span className="text-[8.5px] font-semibold uppercase tracking-[0.12em] text-[#A27481]">
+              Prepared
+            </span>
+            <Sparkles className="h-3 w-3 text-[#B85B75]" />
+          </div>
+          <p className="mt-1 text-[13px] font-semibold text-[#231112]">Session checklist</p>
+          <ul className="mt-2 space-y-1.5 text-[10.5px] text-[#4E3E40]">
+            <li className="flex items-center gap-1.5">
+              <span className="flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-[4px] bg-[#E89EB2] text-white">
+                <Check className="h-2 w-2 stroke-[3]" />
+              </span>
+              <span>Warm 26°C air</span>
+            </li>
+            <li className="flex items-center gap-1.5">
+              <span className="flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-[4px] bg-[#E89EB2] text-white">
+                <Check className="h-2 w-2 stroke-[3]" />
+              </span>
+              <span>Knit swaddles</span>
+            </li>
+          </ul>
+        </div>
+
+        <div className="rounded-[20px] glass-card p-3.5">
+          <div className="flex items-center justify-between">
+            <span className="text-[11px] font-semibold text-[#231112]">Session guide</span>
+            <Calendar className="h-3 w-3 text-[#988789]" />
+          </div>
+          <div className="mt-2 space-y-2">
+            <div className="flex items-baseline justify-between border-b border-[#231112]/[0.06] pb-1.5">
+              <span className="text-[8.5px] uppercase tracking-[0.08em] text-[#9A898B]">Window</span>
+              <span className="text-[15px] font-semibold text-[#231112]">
+                8 <span className="text-[10px] font-normal text-[#7D6C6E]">days</span>
+              </span>
+            </div>
+            <div className="flex items-baseline justify-between">
+              <span className="text-[8.5px] uppercase tracking-[0.08em] text-[#9A898B]">Frames</span>
+              <span className="text-[15px] font-semibold text-[#231112]">
+                45 <span className="text-[10px] font-normal text-[#7D6C6E]">edited</span>
+              </span>
             </div>
           </div>
         </div>

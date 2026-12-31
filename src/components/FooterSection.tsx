@@ -17,9 +17,9 @@ export const FooterSection: React.FC<FooterSectionProps> = ({
       className="relative flex w-full flex-col items-center justify-center overflow-hidden bg-[#EDECEB] p-0 text-black"
     >
       {/* Upper 6-Column Content Grid matching CoolDock */}
-      <div className="relative z-[1] grid w-full max-w-[1200px] grid-cols-1 items-start gap-8 px-6 pt-24 pb-[210px] sm:px-10 md:grid-cols-3 md:pb-[110px] lg:grid-cols-[2fr_repeat(4,1fr)_1.45fr] lg:pb-20">
+      <div className="relative z-[1] grid w-full max-w-[1200px] grid-cols-2 items-start gap-x-6 gap-y-9 px-6 pt-16 pb-[130px] sm:px-10 md:grid-cols-3 md:gap-8 md:pt-24 md:pb-[110px] lg:grid-cols-[2fr_repeat(4,1fr)_1.45fr] lg:pb-20">
         {/* Column 1: Brand, Heading, Summary, CTA, Copyright & Credit */}
-        <div className="flex min-w-0 flex-col items-start justify-start gap-5 md:col-span-full lg:col-span-1">
+        <div className="col-span-2 flex min-w-0 flex-col items-start justify-start gap-4 sm:gap-5 md:col-span-full lg:col-span-1">
           <a
             href="#home"
             className="inline-flex h-9 items-center gap-2.5 overflow-hidden text-black no-underline transition-opacity hover:opacity-80"
@@ -252,7 +252,7 @@ export const FooterSection: React.FC<FooterSectionProps> = ({
         </div>
 
         {/* Column 6: Get in touch */}
-        <div className="flex min-w-0 flex-col items-start justify-start gap-5">
+        <div className="col-span-2 flex min-w-0 flex-col items-start justify-start gap-4 sm:col-span-1 sm:gap-5">
           <h2 className="m-0 text-[16px] font-bold leading-[16px] tracking-[-0.8px] text-black">
             Get in touch
           </h2>
@@ -280,17 +280,17 @@ export const FooterSection: React.FC<FooterSectionProps> = ({
       {/* Oversized Edge-to-Edge Translucent Wordmark layered above the video (CoolDock style) */}
       <div
         aria-hidden="true"
-        className="relative z-[1] flex h-[89px] w-full max-w-[1200px] flex-none items-center justify-start overflow-visible md:h-[180px] lg:h-[260px]"
+        className="relative z-[1] flex h-[96px] w-full max-w-[1200px] flex-none items-center justify-center overflow-visible px-3 sm:px-6 md:h-[180px] lg:h-[260px]"
       >
         <svg
-          viewBox="0 0 1260 320"
+          viewBox="0 0 1320 340"
           preserveAspectRatio="xMidYMid meet"
           role="presentation"
           className="relative flex h-auto w-full flex-none overflow-hidden"
         >
-          <foreignObject width="1260" height="320">
-            <div className="flex h-[320px] w-[1260px] items-center justify-center">
-              <p className="m-0 whitespace-nowrap font-sans text-[232px] font-semibold leading-[240px] tracking-[-12px] text-[#EDECEB]">
+          <foreignObject width="1320" height="340">
+            <div className="flex h-[320px] w-[1320px] items-center justify-center pb-5">
+              <p className="m-0 whitespace-nowrap font-sans text-[216px] font-semibold leading-[230px] tracking-[-10px] text-[#EDECEB]">
                 Baby Clicks
               </p>
             </div>
@@ -301,7 +301,7 @@ export const FooterSection: React.FC<FooterSectionProps> = ({
       {/* Full-bleed Bottom Newborn Video + Top & Bottom Canvas Gradient Fades */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-[379px] overflow-clip md:h-[439px] lg:h-[536px]"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-[300px] overflow-clip md:h-[439px] lg:h-[536px]"
       >
         {/* Bottom Gradient Fade */}
         <span className="pointer-events-none absolute inset-x-0 bottom-0 z-[2] block h-[146px] bg-gradient-to-b from-transparent to-[#EDECEB] md:h-[226px] lg:h-[260px]" />

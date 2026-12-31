@@ -32,7 +32,7 @@ const TESTIMONIALS = [
 
 export const TestimonialsSection: React.FC = () => {
   return (
-    <section className="relative pt-14 pb-6 overflow-hidden">
+    <section className="relative pt-10 pb-0 overflow-hidden">
       {/* Header Row */}
       <div className="mx-auto flex max-w-[1040px] flex-col justify-between gap-6 px-5 sm:px-8 md:flex-row md:items-end">
         <div className="reveal-up">
@@ -78,7 +78,7 @@ export const TestimonialsSection: React.FC = () => {
       </div>
 
       {/* Atmospheric Blush-Pink Floating Testimonials Canvas */}
-      <div className="relative mt-10 py-20 sm:py-28 blush-edge-fade overflow-hidden">
+      <div className="relative mt-8 pt-12 pb-10 sm:mt-10 sm:py-24 blush-edge-fade overflow-hidden">
         {/* Soft Rose Radial Background */}
         <div
           data-parallax="0.14"

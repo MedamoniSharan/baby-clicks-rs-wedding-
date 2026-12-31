@@ -24,10 +24,10 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onSelectPackage 
             />
             <div
               aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-b from-[#985B6B]/85 via-[#B57888]/50 to-[#2D1418]/35"
+              className="absolute inset-0 bg-gradient-to-b from-[#66313F]/88 via-[#8E5363]/58 to-[#2D1418]/45"
             />
 
-            <div className="relative z-10 text-white">
+            <div className="relative z-10 text-white drop-shadow-[0_1px_2px_rgba(35,17,18,0.28)]">
               <div className="flex items-center justify-between">
                 <span className="text-[13px] font-medium text-white/95">Mini Milestone</span>
                 <span className="rounded-full bg-white/25 px-3 py-1 text-[10.5px] font-medium text-white backdrop-blur-md border border-white/30">

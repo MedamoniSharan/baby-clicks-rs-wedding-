@@ -27,19 +27,19 @@ const RIGHT_NODES = [
 
 export const PartnersArcSection: React.FC = () => {
   return (
-    <section className="relative py-16 sm:py-24 overflow-hidden">
+    <section className="relative py-12 sm:py-24 overflow-hidden">
       <div className="mx-auto max-w-[920px] px-5 text-center">
         <p className="reveal-up text-[10.5px] font-semibold uppercase tracking-[0.2em] text-[#9A898B]">
           Partners &amp; Inspiration
         </p>
-        <h2 className="reveal-up mt-3 text-[32px] sm:text-[42px] font-semibold leading-[1.08] tracking-[-0.032em] text-[#231112]">
+        <h2 className="reveal-up mt-3 text-[28px] sm:text-[42px] font-semibold leading-[1.08] tracking-[-0.032em] text-[#231112]">
           Trusted by modern <span className="text-[#9A898B]">wellness</span>
           <br />
           &amp; motherhood <span className="text-[#9A898B]">collectives</span>
         </h2>
 
         {/* Curved Arc of Studio Craft Badges + Central Brand Pill */}
-        <div className="reveal-up relative mx-auto mt-12 flex max-w-[820px] items-center justify-center py-6">
+        <div className="reveal-up relative mx-auto mt-8 sm:mt-12 flex max-w-[820px] flex-col items-center justify-center gap-4 py-2 sm:py-6">
           {/* Subtle decorative dotted arc behind nodes */}
           <svg
             viewBox="0 0 800 120"
@@ -95,6 +95,19 @@ export const PartnersArcSection: React.FC = () => {
                 </div>
               ))}
             </div>
+          </div>
+
+          {/* Mobile Orbital Icon Strip (keeps arc motif balanced on narrow screens) */}
+          <div className="relative z-10 flex items-center justify-center gap-3 sm:hidden">
+            {[...LEFT_NODES.slice(2), ...RIGHT_NODES.slice(0, 2)].map(({ icon: Icon, label }) => (
+              <div
+                key={`mobile-${label}`}
+                title={label}
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-[#F1E2E6] bg-white shadow-[0_8px_18px_-6px_rgba(140,76,94,0.22)]"
+              >
+                <Icon className="h-4 w-4 text-[#B7687F]" />
+              </div>
+            ))}
           </div>
         </div>
 

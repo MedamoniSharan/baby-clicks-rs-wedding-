@@ -159,7 +159,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                   <input
                     value={dueDate}
                     onChange={(e) => setDueDate(e.target.value)}
-                    placeholder="e.g., Due May 18 or Baby is 7 days old"
+                    placeholder="Due May 18 or Baby 7 days old"
                     className="w-full rounded-xl border border-[#EAE0E3] bg-white py-2.5 pl-10 pr-3.5 text-sm text-[#231112] placeholder:text-[#B3A4A6] focus:border-[#D68BA0] focus:outline-none"
                   />
                 </div>

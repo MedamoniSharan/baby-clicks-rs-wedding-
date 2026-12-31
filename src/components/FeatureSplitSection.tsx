@@ -45,12 +45,12 @@ export const FeatureSplitSection: React.FC = () => {
             <div
               data-parallax="0.06"
               aria-hidden="true"
-              className="mx-auto mb-[-24px] h-12 w-[82%] rounded-t-[20px] bg-white/45 backdrop-blur-sm border border-white/60 shadow-sm"
+              className="mx-auto -mb-3 h-10 w-[82%] rounded-t-[20px] bg-white/45 backdrop-blur-sm border border-white/60 shadow-sm sm:-mb-5 sm:h-12"
             />
             <div
               data-parallax="0.03"
               aria-hidden="true"
-              className="mx-auto mb-[-22px] h-12 w-[90%] rounded-t-[22px] bg-white/70 backdrop-blur-md border border-white/80 px-4 pt-2.5 shadow-sm"
+              className="mx-auto -mb-2 h-10 w-[90%] rounded-t-[22px] bg-white/75 backdrop-blur-md border border-white/80 px-4 pt-2.5 shadow-sm sm:-mb-4 sm:h-12"
             >
               <div className="flex items-center gap-2 opacity-60">
                 <span className="h-5 w-5 rounded-full bg-[#E8A4B8]" />
