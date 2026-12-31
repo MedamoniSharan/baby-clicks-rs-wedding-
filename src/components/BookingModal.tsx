@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import { Calendar, CheckCircle2, Heart, Sparkles, X } from 'lucide-react';
+import { Calendar, CheckCircle2, MessageCircle, Sparkles, X } from 'lucide-react';
 import { EspressoShimmerButton, SoftGlassButton, cn } from './ui/Buttons';
+
+const WHATSAPP_NUMBER = '919963081244';
 
 export interface BookingModalProps {
   open: boolean;
@@ -34,8 +36,23 @@ export const BookingModal: React.FC<BookingModalProps> = ({
 
   if (!open) return null;
 
+  const buildWhatsAppUrl = () => {
+    const pkg = PACKAGES.find((p) => p.id === selectedPkg);
+    const lines = [
+      'Hi Baby Clicks Studio! I would like to book a session:',
+      `• Session: ${pkg ? `${pkg.label} (${pkg.price})` : selectedPkg}`,
+      name ? `• Name: ${name}` : '',
+      email ? `• Email: ${email}` : '',
+      dueDate ? `• Due Date / Baby Age: ${dueDate}` : '',
+      notes ? `• Notes: ${notes}` : '',
+    ].filter(Boolean);
+    return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
+  };
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    const url = buildWhatsAppUrl();
+    window.open(url, '_blank', 'noopener,noreferrer');
     setSubmitted(true);
   };
 
@@ -65,18 +82,26 @@ export const BookingModal: React.FC<BookingModalProps> = ({
               <CheckCircle2 className="h-7 w-7" />
             </div>
             <h3 className="text-2xl font-semibold tracking-tight text-[#231112]">
-              Your studio request is reserved
+              Redirecting to WhatsApp (9963081244)
             </h3>
             <p className="mx-auto mt-2.5 max-w-sm text-sm leading-relaxed text-[#7A696B]">
-              Thank you{name ? `, ${name}` : ''}. Our lead newborn &amp; maternity photographer will
-              send our warm studio prep guide and available dates to{' '}
-              <span className="font-medium text-[#231112]">{email || 'your email'}</span> within 24
-              hours.
+              Thank you{name ? `, ${name}` : ''}. Your session details are pre-filled for{' '}
+              <span className="font-medium text-[#231112]">9963081244</span>. If WhatsApp did not
+              open automatically, tap below:
             </p>
-            <div className="mt-7 flex justify-center">
-              <EspressoShimmerButton onClick={onClose}>
-                Back to Baby Clicks Studio
-              </EspressoShimmerButton>
+            <div className="mt-7 flex flex-wrap justify-center gap-3">
+              <a
+                href={buildWhatsAppUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3 text-[13.5px] font-medium text-white shadow-[0_10px_24px_-8px_rgba(37,211,102,0.5)] transition hover:brightness-95"
+              >
+                <MessageCircle className="h-4 w-4" />
+                Chat on WhatsApp · 9963081244
+              </a>
+              <SoftGlassButton onClick={onClose}>
+                Close
+              </SoftGlassButton>
             </div>
           </div>
         ) : (
@@ -178,14 +203,25 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                 />
               </div>
 
-              <div className="flex items-center justify-end gap-3 pt-2">
-                <SoftGlassButton type="button" onClick={onClose}>
-                  Cancel
-                </SoftGlassButton>
-                <EspressoShimmerButton type="submit">
-                  <Heart className="h-3.5 w-3.5 text-[#F4B9C9]" />
-                  Confirm Request
-                </EspressoShimmerButton>
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
+                <a
+                  href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Hi Baby Clicks Studio! I would like to inquire about booking a photoshoot.')}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-xs font-medium text-[#1E8E49] hover:underline"
+                >
+                  <MessageCircle className="h-3.5 w-3.5" />
+                  Direct WhatsApp: 9963081244
+                </a>
+                <div className="flex items-center gap-2.5">
+                  <SoftGlassButton type="button" onClick={onClose}>
+                    Cancel
+                  </SoftGlassButton>
+                  <EspressoShimmerButton type="submit">
+                    <MessageCircle className="h-3.5 w-3.5 text-[#7AE5A4]" />
+                    Send on WhatsApp
+                  </EspressoShimmerButton>
+                </div>
               </div>
             </form>
           </div>

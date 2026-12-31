@@ -1,9 +1,11 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Instagram } from 'lucide-react';
+import { Instagram, MessageCircle } from 'lucide-react';
 import { BrandMark } from './BrandMark';
 
 const INSTAGRAM_URL = 'https://www.instagram.com/babyclicksstudio?evlk=d3FjNGJ4dTNwYWdk';
+const WHATSAPP_URL =
+  'https://wa.me/919963081244?text=Hi%20Baby%20Clicks%20Studio%2C%20I%20would%20like%20to%20book%20a%20photoshoot.';
 
 interface FooterSectionProps {
   onOpenBooking: () => void;
@@ -253,10 +255,21 @@ export const FooterSection: React.FC<FooterSectionProps> = ({
           <ul className="m-0 flex w-full list-none flex-col gap-[15px] p-0 text-[14px] leading-[16.8px] tracking-[-0.28px]">
             <li>
               <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 font-medium text-black no-underline transition-opacity hover:opacity-65"
+              >
+                <MessageCircle className="h-4 w-4 text-[#1E9E51]" />
+                <span>WhatsApp · 9963081244</span>
+              </a>
+            </li>
+            <li>
+              <a
                 href="tel:9963081244"
                 className="text-black no-underline transition-opacity hover:opacity-65"
               >
-                +91 99630 81244
+                +91 9963081244
               </a>
             </li>
             <li>
