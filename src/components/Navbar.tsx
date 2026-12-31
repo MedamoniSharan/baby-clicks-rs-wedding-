@@ -13,6 +13,7 @@ interface NavbarProps {
 
 export const Navbar: React.FC<NavbarProps> = ({ onBookClick }) => {
   const location = useLocation();
+  const isHomePage = location.pathname === '/';
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
@@ -33,7 +34,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onBookClick }) => {
     setOpenDropdown(null);
   }, [location.pathname]);
 
-  const useLightText = !scrolled;
+  const useLightText = isHomePage && !scrolled;
 
   const isPathActive = (path: string, children?: { path: string }[]) => {
     if (location.pathname === path) return true;
