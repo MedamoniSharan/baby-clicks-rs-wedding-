@@ -51,8 +51,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onBookClick }) => {
       className={cn(
         'fixed inset-x-0 top-0 z-50 transition-all duration-300',
         scrolled
-          ? 'bg-white/80 backdrop-blur-xl border-b border-[#F2E6EA]/70 py-3 shadow-[0_6px_30px_-14px_rgba(35,17,18,0.08)]'
-          : 'bg-transparent py-5'
+          ? 'bg-white/85 backdrop-blur-xl border-b border-[#F2E6EA]/70 py-2 shadow-[0_6px_30px_-14px_rgba(35,17,18,0.08)]'
+          : 'bg-transparent py-3'
       )}
     >
       <div className="mx-auto flex max-w-[1140px] items-center justify-between px-5 sm:px-8">

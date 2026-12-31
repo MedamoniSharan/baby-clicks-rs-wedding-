@@ -3,7 +3,7 @@ import { cn } from './ui/Buttons';
 
 interface BrandMarkProps {
   className?: string;
-  size?: 'sm' | 'md' | 'lg';
+  size?: 'sm' | 'md' | 'lg' | 'xl';
 }
 
 export const BrandMark: React.FC<BrandMarkProps> = ({
@@ -11,18 +11,19 @@ export const BrandMark: React.FC<BrandMarkProps> = ({
   size = 'md',
 }) => {
   const heightClasses = {
-    sm: 'h-9',
-    md: 'h-11 sm:h-12',
-    lg: 'h-14 sm:h-16',
+    sm: 'h-14 sm:h-16',
+    md: 'h-14 sm:h-[66px]',
+    lg: 'h-20 sm:h-24',
+    xl: 'h-28 sm:h-36 md:h-40',
   };
 
   return (
-    <div className={cn('inline-flex items-center select-none', className)}>
+    <div className={cn('inline-flex items-center shrink-0 select-none', className)}>
       <img
         src="/images/baby-clicks-logo.png"
         alt="Baby Clicks Studio — Newborn & Maternity Photography"
         className={cn(
-          'w-auto object-contain drop-shadow-[0_2px_8px_rgba(35,17,18,0.06)]',
+          'w-auto max-w-none object-contain drop-shadow-[0_2px_10px_rgba(35,17,18,0.08)]',
           heightClasses[size]
         )}
       />

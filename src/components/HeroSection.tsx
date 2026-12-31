@@ -12,7 +12,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   onExploreGallery,
 }) => {
   return (
-    <section id="home" className="relative pt-28 sm:pt-32 overflow-hidden">
+    <section id="home" className="relative pt-32 sm:pt-36 overflow-hidden">
       {/* Centered Hero Copy */}
       <div className="relative z-20 mx-auto max-w-[820px] px-5 text-center">
         <h1 className="hero-stagger text-[32px] sm:text-[52px] md:text-[56px] font-semibold leading-[1.08] tracking-[-0.035em] text-[#231112]">

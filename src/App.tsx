@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Navbar } from './components/Navbar';
@@ -10,14 +10,20 @@ import { TestimonialsSection } from './components/TestimonialsSection';
 import { FooterSection } from './components/FooterSection';
 import { BookingModal } from './components/BookingModal';
 import { GalleryModal } from './components/GalleryModal';
+import { IntroLoader } from './components/IntroLoader';
 
 gsap.registerPlugin(ScrollTrigger);
 
 export function App() {
   const rootRef = useRef<HTMLDivElement>(null);
+  const [introDone, setIntroDone] = useState(false);
   const [bookingOpen, setBookingOpen] = useState(false);
   const [selectedPackage, setSelectedPackage] = useState('consultation');
   const [galleryOpen, setGalleryOpen] = useState(false);
+
+  const handleIntroComplete = useCallback(() => {
+    setIntroDone(true);
+  }, []);
 
   const openBooking = (pkgId = 'consultation') => {
     setSelectedPackage(pkgId);
@@ -25,8 +31,10 @@ export function App() {
   };
 
   useEffect(() => {
+    if (!introDone) return;
+
     const ctx = gsap.context(() => {
-      // 1. Hero entrance stagger
+      // 1. Hero entrance stagger synced cleanly right after intro curtain lifts
       gsap.from('.hero-stagger', {
         y: 26,
         opacity: 0,
@@ -39,7 +47,7 @@ export function App() {
         scale: 0.96,
         opacity: 0,
         duration: 1.1,
-        delay: 0.2,
+        delay: 0.15,
         ease: 'power3.out',
       });
 
@@ -86,10 +94,11 @@ export function App() {
     }, rootRef);
 
     return () => ctx.revert();
-  }, []);
+  }, [introDone]);
 
   return (
     <div ref={rootRef} className="min-h-screen bg-white text-[#231112]">
+      <IntroLoader onComplete={handleIntroComplete} />
       <Navbar onBookClick={() => openBooking('consultation')} />
 
       <main>

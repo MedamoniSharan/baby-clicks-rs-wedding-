@@ -22,9 +22,9 @@ export const FooterSection: React.FC<FooterSectionProps> = ({
         <div className="col-span-2 flex min-w-0 flex-col items-start justify-start gap-4 sm:gap-5 md:col-span-full lg:col-span-1">
           <a
             href="#home"
-            className="inline-flex h-9 items-center gap-2.5 overflow-hidden text-black no-underline transition-opacity hover:opacity-80"
+            className="inline-flex items-center gap-2.5 overflow-visible text-black no-underline transition-opacity hover:opacity-80"
           >
-            <BrandMark size="sm" />
+            <BrandMark size="lg" />
           </a>
 
           <h2 className="m-0 w-full text-[20px] font-bold leading-[20px] tracking-[-1px] text-black">
