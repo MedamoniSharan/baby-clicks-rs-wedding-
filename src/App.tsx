@@ -11,6 +11,7 @@ import { FooterSection } from './components/FooterSection';
 import { BookingModal } from './components/BookingModal';
 import { GalleryModal } from './components/GalleryModal';
 import { IntroLoader } from './components/IntroLoader';
+import { WhatsAppFloat } from './components/WhatsAppFloat';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -97,9 +98,12 @@ export function App() {
   }, [introDone]);
 
   return (
-    <div ref={rootRef} className="min-h-screen bg-white text-[#231112]">
+    <div ref={rootRef} className="min-h-screen bg-white text-[#231112] pb-14 md:pb-0">
       <IntroLoader onComplete={handleIntroComplete} />
-      <Navbar onBookClick={() => openBooking('consultation')} />
+      <Navbar
+        onBookClick={() => openBooking('consultation')}
+        onGalleryClick={() => setGalleryOpen(true)}
+      />
 
       <main>
         <HeroSection
@@ -131,6 +135,8 @@ export function App() {
           openBooking('newborn');
         }}
       />
+
+      <WhatsAppFloat />
     </div>
   );
 }
