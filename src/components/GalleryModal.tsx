@@ -25,9 +25,9 @@ const GALLERY_ITEMS = [
     subtitle: 'Blush-cream knit wrap & cozy window light',
   },
   {
-    src: '/images/stock/baby-girl-cakesmash.jpg',
-    title: 'First Birthday Cake Smash',
-    subtitle: 'Pastel tulle dress & playful birthday studio set',
+    src: '/images/stock/baby-girl-floral.jpg',
+    title: 'First Birthday Milestones',
+    subtitle: 'Floral tulle dress & pastel balloons studio set',
   },
 ];
 

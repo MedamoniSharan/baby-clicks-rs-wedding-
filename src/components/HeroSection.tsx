@@ -24,8 +24,8 @@ const HERO_SLIDES = [
     objectPos: 'object-[50%_25%]',
   },
   {
-    src: '/images/stock/baby-girl-cakesmash.jpg',
-    alt: 'Happy baby girl celebrating first birthday cake smash at Baby Clicks Studio',
+    src: '/images/stock/baby-girl-floral.jpg',
+    alt: 'Smiling baby girl in floral tulle dress surrounded by pastel balloons',
     objectPos: 'object-[50%_20%]',
   },
 ];

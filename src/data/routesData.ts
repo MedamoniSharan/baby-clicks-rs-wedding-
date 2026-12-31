@@ -180,14 +180,14 @@ const PHOTO_POOL = {
     alt: 'Playful toddler boy in suspenders and bow tie holding balloons',
   },
   babyGirlCakesmash: {
-    src: '/images/stock/baby-girl-cakesmash.jpg',
-    fullSrc: '/images/stock/baby-girl-cakesmash.jpg',
-    alt: 'Happy baby girl in pink tulle dress celebrating first birthday cake smash',
+    src: '/images/stock/baby-girl-floral.jpg',
+    fullSrc: '/images/stock/baby-girl-floral.jpg',
+    alt: 'Smiling baby girl in floral tulle dress surrounded by pastel balloons',
   },
   babyGirlLavender: {
-    src: '/images/stock/baby-girl-lavender.jpg',
-    fullSrc: '/images/stock/baby-girl-lavender.jpg',
-    alt: 'Toddler girl in ruffled lavender dress behind birthday cake',
+    src: '/images/stock/baby-girl-pink-bow.jpg',
+    fullSrc: '/images/stock/baby-girl-pink-bow.jpg',
+    alt: 'Happy baby girl in pink tulle dress and bow clapping in studio',
   },
 };
 
@@ -462,7 +462,7 @@ export const CATEGORY_PAGES: Record<string, CategoryPageContent> = {
     pageTitle: 'Blush Petals & Fairy-Tale Baby Girl Sets',
     idealTimeHeading: 'Ideal Time: 10 – 11.5 Months Old',
     description:
-      'Handcrafted blush rose arches, pastel tulle dresses, lavender cake smashes, and dreamy golden studio light celebrating your little girl turning one.',
+      'Handcrafted blush rose arches, pastel floral tulle dresses, soft balloons, and dreamy golden studio light celebrating your little girl turning one.',
     packageId: 'mini',
     subRoutes: [{ label: 'See Baby Boy Sets', path: '/pre-birthday-photoshoot/baby-boy' }],
     gallerySections: [

@@ -8,6 +8,8 @@ import { FeatureSplitSection } from './components/FeatureSplitSection';
 import { PartnersArcSection } from './components/PartnersArcSection';
 import { PricingSection } from './components/PricingSection';
 import { TestimonialsSection } from './components/TestimonialsSection';
+import { TiltedShowcaseSection } from './components/TiltedShowcaseSection';
+import { MilestonesSection } from './components/MilestonesSection';
 import { FooterSection } from './components/FooterSection';
 import { BookingModal } from './components/BookingModal';
 import { GalleryModal } from './components/GalleryModal';
@@ -92,6 +94,8 @@ export function App() {
         onExploreGallery={() => setGalleryOpen(true)}
       />
       <FeatureSplitSection />
+      <TiltedShowcaseSection onOpenGallery={() => setGalleryOpen(true)} />
+      <MilestonesSection onBookStage={(pkgId) => openBooking(pkgId)} />
       <PartnersArcSection />
       <PricingSection onSelectPackage={(pkgId) => openBooking(pkgId)} />
       <TestimonialsSection />
