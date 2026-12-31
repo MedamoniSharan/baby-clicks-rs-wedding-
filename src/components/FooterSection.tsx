@@ -1,5 +1,4 @@
 import React from 'react';
-import { Instagram, Mail, Phone } from 'lucide-react';
 import { BrandMark } from './BrandMark';
 
 interface FooterSectionProps {
@@ -14,220 +13,311 @@ export const FooterSection: React.FC<FooterSectionProps> = ({
   return (
     <footer
       id="contact"
-      className="relative flex w-full flex-col justify-between bg-[#F9F8F6] text-[#161412]"
+      aria-label="Baby Clicks Studio footer"
+      className="relative flex w-full flex-col items-center justify-center overflow-hidden bg-[#EDECEB] p-0 text-black"
     >
-      {/* Boxed Editorial Container matching Leedlime */}
-      <div className="mx-auto w-full max-w-[1240px] border-x border-black/[0.05]">
-        {/* Main Content Wrapper */}
-        <div className="relative z-10 w-full px-8 pt-20 md:px-12 md:pt-24">
-          {/* Upper 6-Column Grid */}
-          <div className="mb-16 grid grid-cols-1 gap-12 md:mb-20 md:grid-cols-2 lg:grid-cols-6">
-            {/* Left Brand Column (lg:col-span-2) */}
-            <div className="lg:col-span-2">
-              <a
-                href="#home"
-                className="mb-6 inline-flex items-center gap-2 transition-opacity hover:opacity-80"
-              >
-                <BrandMark size="md" />
-              </a>
+      {/* Upper 6-Column Content Grid matching CoolDock */}
+      <div className="relative z-[1] grid w-full max-w-[1200px] grid-cols-1 items-start gap-8 px-6 pt-24 pb-[210px] sm:px-10 md:grid-cols-3 md:pb-[110px] lg:grid-cols-[2fr_repeat(4,1fr)_1.45fr] lg:pb-20">
+        {/* Column 1: Brand, Heading, Summary, CTA, Copyright & Credit */}
+        <div className="flex min-w-0 flex-col items-start justify-start gap-5 md:col-span-full lg:col-span-1">
+          <a
+            href="#home"
+            className="inline-flex h-9 items-center gap-2.5 overflow-hidden text-black no-underline transition-opacity hover:opacity-80"
+          >
+            <BrandMark size="sm" />
+          </a>
 
-              <p className="mb-8 max-w-sm text-base font-light leading-relaxed text-[#161412]/70">
-                Timeless newborn, maternity &amp; family portraits captured in calm, natural
-                studio light.
-              </p>
+          <h2 className="m-0 w-full text-[20px] font-bold leading-[20px] tracking-[-1px] text-black">
+            Timeless newborn &amp; maternity
+          </h2>
 
-              {/* Outline Social & Contact Icons */}
-              <div className="flex items-center gap-4">
-                <a
-                  href="#home"
-                  aria-label="Instagram"
-                  className="text-[#161412]/50 transition-colors hover:text-[#161412]"
-                >
-                  <Instagram className="h-5 w-5" strokeWidth={1.8} />
-                </a>
-                <a
-                  href="tel:9963081244"
-                  aria-label="Call +91 99630 81244"
-                  className="text-[#161412]/50 transition-colors hover:text-[#161412]"
-                >
-                  <Phone className="h-5 w-5" strokeWidth={1.8} />
-                </a>
-                <a
-                  href="mailto:hello@babyclicksstudio.com"
-                  aria-label="Email Baby Clicks Studio"
-                  className="text-[#161412]/50 transition-colors hover:text-[#161412]"
-                >
-                  <Mail className="h-5 w-5" strokeWidth={1.8} />
-                </a>
-              </div>
-            </div>
+          <p className="m-0 w-full text-[14px] leading-[19.6px] tracking-[-0.14px] text-black">
+            Baby Clicks Studio brings soft natural window light, organic cashmere wraps, and calm
+            storytelling into one unhurried space for your family.
+          </p>
 
-            {/* Right 3 Link Columns (lg:col-span-4) */}
-            <div className="grid grid-cols-2 gap-8 md:grid-cols-3 lg:col-span-4">
-              {/* Column 1: SESSIONS */}
-              <div>
-                <h3 className="mb-6 font-mono text-[11px] uppercase tracking-[0.12em] text-[#161412]/50">
-                  Sessions
-                </h3>
-                <ul className="space-y-4 text-sm text-[#161412]/80">
-                  <li>
-                    <a href="#features" className="transition-colors hover:text-[#161412]">
-                      How it works
-                    </a>
-                  </li>
-                  <li>
-                    <a href="#pricing" className="transition-colors hover:text-[#161412]">
-                      Maternity Glow
-                    </a>
-                  </li>
-                  <li>
-                    <a href="#pricing" className="transition-colors hover:text-[#161412]">
-                      Newborn Heirloom
-                    </a>
-                  </li>
-                  <li>
-                    <a href="#pricing" className="transition-colors hover:text-[#161412]">
-                      Mini Milestone
-                    </a>
-                  </li>
-                  <li>
-                    <button
-                      type="button"
-                      onClick={onOpenGallery}
-                      className="cursor-pointer transition-colors hover:text-[#161412]"
-                    >
-                      Client Galleries
-                    </button>
-                  </li>
-                  <li>
-                    <button
-                      type="button"
-                      onClick={onOpenBooking}
-                      className="cursor-pointer transition-colors hover:text-[#161412]"
-                    >
-                      Book Free Consult
-                    </button>
-                  </li>
-                </ul>
-              </div>
+          <button
+            type="button"
+            onClick={onOpenBooking}
+            className="inline-flex h-[33px] w-max cursor-pointer items-center justify-center gap-1.5 overflow-clip rounded-[8px] bg-black px-4 py-2 text-white transition-all duration-200 hover:bg-black/80 active:rounded-[40px]"
+          >
+            <span className="text-[12px] font-semibold leading-[16.8px]">
+              Book Free Consult
+            </span>
+          </button>
 
-              {/* Column 2: STUDIO */}
-              <div>
-                <h3 className="mb-6 font-mono text-[11px] uppercase tracking-[0.12em] text-[#161412]/50">
-                  Studio
-                </h3>
-                <ul className="space-y-4 text-sm text-[#161412]/80">
-                  <li>
-                    <a href="#features" className="transition-colors hover:text-[#161412]">
-                      About Studio
-                    </a>
-                  </li>
-                  <li>
-                    <a
-                      href="tel:9963081244"
-                      className="transition-colors hover:text-[#161412]"
-                    >
-                      +91 99630 81244
-                    </a>
-                  </li>
-                  <li>
-                    <a
-                      href="mailto:hello@babyclicksstudio.com"
-                      className="transition-colors hover:text-[#161412]"
-                    >
-                      hello@babyclicksstudio.com
-                    </a>
-                  </li>
-                  <li>
-                    <button
-                      type="button"
-                      onClick={onOpenGallery}
-                      className="cursor-pointer transition-colors hover:text-[#161412]"
-                    >
-                      Wardrobe &amp; Wraps
-                    </button>
-                  </li>
-                </ul>
-              </div>
+          <p className="m-0 w-full text-[12px] leading-[19.2px] text-black">
+            © 2026 Baby Clicks Studio — All rights reserved
+          </p>
 
-              {/* Column 3: LEGAL & CARE */}
-              <div>
-                <h3 className="mb-6 font-mono text-[11px] uppercase tracking-[0.12em] text-[#161412]/50">
-                  Legal
-                </h3>
-                <ul className="space-y-4 text-sm text-[#161412]/80">
-                  <li>
-                    <a href="#contact" className="transition-colors hover:text-[#161412]">
-                      Privacy Policy
-                    </a>
-                  </li>
-                  <li>
-                    <a href="#contact" className="transition-colors hover:text-[#161412]">
-                      Terms of Service
-                    </a>
-                  </li>
-                  <li>
-                    <a href="#contact" className="transition-colors hover:text-[#161412]">
-                      Studio Safety Guide
-                    </a>
-                  </li>
-                  <li>
-                    <a href="#contact" className="transition-colors hover:text-[#161412]">
-                      Rescheduling Policy
-                    </a>
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </div>
-
-          {/* Bottom Metadata & CTA Bar */}
-          <div className="relative flex flex-col items-center justify-between gap-6 pt-8 pb-16 md:flex-row md:pb-20">
-            {/* Floating Studio Booking Status Pill (matching Leedlime's floating status badge) */}
-            <div className="hidden md:flex absolute -top-[42px] left-0 items-center gap-2 rounded-lg border border-black/[0.06] bg-white/85 px-3 py-1.5 text-[11.5px] font-medium text-[#161412]/75 shadow-xs backdrop-blur-sm">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
-              </span>
-              <span>Booking golden-hour sessions · 9963081244</span>
-            </div>
-
-            <p className="z-20 shrink-0 text-center text-sm text-[#161412]/50 md:text-left">
-              © 2026 Baby Clicks Studio.
-              <span className="mx-2">Crafted with 🩷 in soft studio light</span>
+          <div className="flex h-6 w-max items-center justify-center gap-2 overflow-hidden">
+            <p className="m-0 text-[12px] font-medium leading-[19.2px] text-black">
+              Crafted with 🩷 by
             </p>
+            <a
+              href="tel:9963081244"
+              className="flex h-6 items-center gap-1.5 text-black no-underline transition-opacity hover:opacity-75"
+            >
+              <img
+                src="/images/hero-newborn.jpg"
+                alt="Baby Clicks Studio"
+                className="h-6 w-6 flex-none rounded-[30px] object-cover"
+              />
+              <span className="text-[12px] font-medium leading-[19.2px]">
+                Baby Clicks
+              </span>
+            </a>
+          </div>
+        </div>
 
-            <div className="z-20 flex shrink-0 items-center gap-6">
+        {/* Column 2: Quick Links */}
+        <div className="flex min-w-0 flex-col items-start justify-start gap-5">
+          <h2 className="m-0 text-[16px] font-bold leading-[16px] tracking-[-0.8px] text-black">
+            Quick Links
+          </h2>
+          <ul className="m-0 flex w-full list-none flex-col gap-[15px] p-0 text-[14px] leading-[22.4px]">
+            <li>
+              <a href="#home" className="text-black no-underline transition-opacity hover:opacity-65">
+                Home
+              </a>
+            </li>
+            <li>
+              <a
+                href="#features"
+                className="text-black no-underline transition-opacity hover:opacity-65"
+              >
+                Sessions
+              </a>
+            </li>
+            <li>
+              <a
+                href="#pricing"
+                className="text-black no-underline transition-opacity hover:opacity-65"
+              >
+                Packages
+              </a>
+            </li>
+            <li>
               <button
                 type="button"
                 onClick={onOpenGallery}
-                className="cursor-pointer text-sm text-[#161412]/50 transition-colors hover:text-[#161412]"
+                className="cursor-pointer border-0 bg-transparent p-0 text-left text-[14px] leading-[22.4px] text-black transition-opacity hover:opacity-65"
               >
-                Explore galleries
+                Client Galleries
               </button>
+            </li>
+            <li>
               <button
                 type="button"
                 onClick={onOpenBooking}
-                className="cursor-pointer text-sm font-medium text-[#161412]/90 transition-colors hover:text-[#161412]"
+                className="cursor-pointer border-0 bg-transparent p-0 text-left text-[14px] leading-[22.4px] text-black transition-opacity hover:opacity-65"
               >
-                Book free consult →
+                Book Session
               </button>
-            </div>
-          </div>
+            </li>
+            <li>
+              <a
+                href="#pricing"
+                className="text-black no-underline transition-opacity hover:opacity-65"
+              >
+                Reviews
+              </a>
+            </li>
+          </ul>
         </div>
 
-        {/* Bottom Painterly Artwork Strip with Top Seamless Fade Scrim */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none relative mt-auto w-full overflow-hidden"
-        >
-          <div className="absolute inset-x-0 top-0 z-10 h-32 bg-gradient-to-b from-[#F9F8F6] to-transparent" />
-          <img
-            src="/images/footer-petal-strip.jpg"
-            alt=""
-            className="block h-[160px] w-full object-cover opacity-90 sm:h-[220px] md:h-[248px]"
-          />
+        {/* Column 3: Packages */}
+        <div className="flex min-w-0 flex-col items-start justify-start gap-5">
+          <h2 className="m-0 text-[16px] font-bold leading-[16px] tracking-[-0.8px] text-black">
+            Sessions
+          </h2>
+          <ul className="m-0 flex w-full list-none flex-col gap-[15px] p-0 text-[14px] leading-[16.8px] tracking-[-0.28px]">
+            <li>
+              <a
+                href="#pricing"
+                className="text-black no-underline transition-opacity hover:opacity-65"
+              >
+                Mini Milestone
+              </a>
+            </li>
+            <li>
+              <a
+                href="#pricing"
+                className="text-black no-underline transition-opacity hover:opacity-65"
+              >
+                Maternity Glow
+              </a>
+            </li>
+            <li>
+              <a
+                href="#pricing"
+                className="text-black no-underline transition-opacity hover:opacity-65"
+              >
+                Newborn Heirloom
+              </a>
+            </li>
+            <li>
+              <a
+                href="#features"
+                className="text-black no-underline transition-opacity hover:opacity-65"
+              >
+                Studio Prep Guide
+              </a>
+            </li>
+            <li>
+              <button
+                type="button"
+                onClick={onOpenGallery}
+                className="cursor-pointer border-0 bg-transparent p-0 text-left text-[14px] leading-[16.8px] tracking-[-0.28px] text-black transition-opacity hover:opacity-65"
+              >
+                Silk Gowns
+              </button>
+            </li>
+          </ul>
         </div>
+
+        {/* Column 4: Studio */}
+        <div className="flex min-w-0 flex-col items-start justify-start gap-5">
+          <h2 className="m-0 text-[16px] font-bold leading-[16px] tracking-[-0.8px] text-black">
+            Studio
+          </h2>
+          <ul className="m-0 flex w-full list-none flex-col gap-[15px] p-0 text-[14px] leading-[22.4px]">
+            <li>
+              <a
+                href="#features"
+                className="text-black no-underline transition-opacity hover:opacity-65"
+              >
+                About Studio
+              </a>
+            </li>
+            <li>
+              <a
+                href="#features"
+                className="text-black no-underline transition-opacity hover:opacity-65"
+              >
+                Safety &amp; Warmth
+              </a>
+            </li>
+            <li>
+              <a
+                href="#pricing"
+                className="text-black no-underline transition-opacity hover:opacity-65"
+              >
+                Linen Albums
+              </a>
+            </li>
+            <li>
+              <button
+                type="button"
+                onClick={onOpenBooking}
+                className="cursor-pointer border-0 bg-transparent p-0 text-left text-[14px] leading-[22.4px] text-black transition-opacity hover:opacity-65"
+              >
+                Gift Vouchers
+              </button>
+            </li>
+          </ul>
+        </div>
+
+        {/* Column 5: Legal */}
+        <div className="flex min-w-0 flex-col items-start justify-start gap-5">
+          <h2 className="m-0 text-[16px] font-bold leading-[16px] tracking-[-0.8px] text-black">
+            Legal
+          </h2>
+          <ul className="m-0 flex w-full list-none flex-col gap-[15px] p-0 text-[14px] leading-[16.8px] tracking-[-0.28px]">
+            <li>
+              <a
+                href="#contact"
+                className="text-black no-underline transition-opacity hover:opacity-65"
+              >
+                Privacy Policy
+              </a>
+            </li>
+            <li>
+              <a
+                href="#contact"
+                className="text-black no-underline transition-opacity hover:opacity-65"
+              >
+                Terms &amp; Care
+              </a>
+            </li>
+            <li>
+              <a
+                href="#contact"
+                className="text-black no-underline transition-opacity hover:opacity-65"
+              >
+                Rescheduling
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        {/* Column 6: Get in touch */}
+        <div className="flex min-w-0 flex-col items-start justify-start gap-5">
+          <h2 className="m-0 text-[16px] font-bold leading-[16px] tracking-[-0.8px] text-black">
+            Get in touch
+          </h2>
+          <ul className="m-0 flex w-full list-none flex-col gap-[15px] p-0 text-[14px] leading-[16.8px] tracking-[-0.28px]">
+            <li>
+              <a
+                href="tel:9963081244"
+                className="text-black no-underline transition-opacity hover:opacity-65"
+              >
+                +91 99630 81244
+              </a>
+            </li>
+            <li>
+              <a
+                href="mailto:hello@babyclicksstudio.com"
+                className="whitespace-nowrap text-[13px] text-black no-underline transition-opacity hover:opacity-65"
+              >
+                hello@babyclicksstudio.com
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      {/* Oversized Edge-to-Edge Translucent Wordmark layered above the video (CoolDock style) */}
+      <div
+        aria-hidden="true"
+        className="relative z-[1] flex h-[89px] w-full max-w-[1200px] flex-none items-center justify-start overflow-visible md:h-[180px] lg:h-[260px]"
+      >
+        <svg
+          viewBox="0 0 1260 320"
+          preserveAspectRatio="xMidYMid meet"
+          role="presentation"
+          className="relative flex h-auto w-full flex-none overflow-hidden"
+        >
+          <foreignObject width="1260" height="320">
+            <div className="flex h-[320px] w-[1260px] items-center justify-center">
+              <p className="m-0 whitespace-nowrap font-sans text-[232px] font-semibold leading-[240px] tracking-[-12px] text-[#EDECEB]">
+                Baby Clicks
+              </p>
+            </div>
+          </foreignObject>
+        </svg>
+      </div>
+
+      {/* Full-bleed Bottom Newborn Video + Top & Bottom Canvas Gradient Fades */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-[379px] overflow-clip md:h-[439px] lg:h-[536px]"
+      >
+        {/* Bottom Gradient Fade */}
+        <span className="pointer-events-none absolute inset-x-0 bottom-0 z-[2] block h-[146px] bg-gradient-to-b from-transparent to-[#EDECEB] md:h-[226px] lg:h-[260px]" />
+        {/* Top Gradient Fade */}
+        <span className="pointer-events-none absolute inset-x-0 top-0 z-[2] block h-[206px] bg-gradient-to-b from-[#EDECEB] to-transparent lg:h-[225px]" />
+
+        <video
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          poster="/images/footer-video-poster.jpg"
+          src="/videos/newborn-footer.mp4"
+          className="absolute inset-0 z-[1] block h-full w-full object-cover object-[50%_32%]"
+        />
       </div>
     </footer>
   );
