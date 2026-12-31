@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { CategoryPageContent, GalleryPhoto } from '../data/routesData';
 import { EspressoShimmerButton } from '../components/ui/Buttons';
+import { ParallaxComponent } from '@/components/ui/parallax-scrolling';
 
 interface CategoryPageProps {
   content: CategoryPageContent;
@@ -89,10 +90,25 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({
     }
   };
 
+  const primaryPhotos = content.gallerySections[0]?.photos ?? [];
+  const parallaxImages = {
+    background: primaryPhotos[0]?.fullSrc || '/images/hero-newborn.jpg',
+    midground: primaryPhotos[1]?.src || '/images/maternity-bump.jpg',
+    foreground: primaryPhotos[2]?.src || '/images/pricing-newborn-sleep.jpg',
+  };
+
   return (
-    <div className="min-h-screen bg-[#F4F5F4] pt-32 sm:pt-40 pb-20 text-[#231112]">
+    <div className="min-h-screen bg-[#F4F5F4] pb-20 text-[#231112]">
+      {/* Osmo 4-Layer Parallax Showcase triggered on route navigation */}
+      <ParallaxComponent
+        eyebrow="Baby Clicks Studio"
+        title={content.eyebrow}
+        images={parallaxImages}
+        fadeColor="#F4F5F4"
+      />
+
       {/* Centered Intro Block above Photos (matching thekidsphotos.com/portfolio/newborn) */}
-      <div className="mx-auto max-w-[1200px] px-4 text-center sm:px-6">
+      <div className="mx-auto max-w-[1200px] px-4 pt-6 text-center sm:px-6 sm:pt-10">
         <h1 className="font-serif text-[30px] sm:text-[42px] font-normal leading-[1.18] tracking-[-0.015em] text-[#231112]">
           {content.pageTitle}
         </h1>
