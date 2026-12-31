@@ -1,16 +1,49 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
+import { useLocation } from 'react-router-dom';
+import { cn } from './ui/Buttons';
 
 const WHATSAPP_URL =
   'https://wa.me/919963081244?text=Hi%20Baby%20Clicks%20Studio%2C%20I%20would%20like%20to%20inquire%20about%20a%20newborn%20%2F%20maternity%20session.';
 
 export const WhatsAppFloat: React.FC = () => {
+  const location = useLocation();
+  const isHome = location.pathname === '/';
+  const [visible, setVisible] = useState(!isHome);
+
+  useEffect(() => {
+    const checkVisibility = () => {
+      if (!isHome) {
+        setVisible(true);
+        return;
+      }
+      // Hide while inside the 100svh Home hero section; show once scrolled into other sections
+      const threshold = Math.max(window.innerHeight * 0.72, 420);
+      setVisible(window.scrollY >= threshold);
+    };
+
+    checkVisibility();
+    window.addEventListener('scroll', checkVisibility, { passive: true });
+    window.addEventListener('resize', checkVisibility);
+    return () => {
+      window.removeEventListener('scroll', checkVisibility);
+      window.removeEventListener('resize', checkVisibility);
+    };
+  }, [isHome]);
+
   return (
     <a
       href={WHATSAPP_URL}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with Baby Clicks Studio on WhatsApp"
-      className="group fixed bottom-[64px] right-3 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_8px_24px_rgba(37,211,102,0.45)] transition-transform duration-300 hover:scale-110 active:scale-95 md:bottom-5 md:right-5"
+      aria-hidden={!visible}
+      tabIndex={visible ? 0 : -1}
+      className={cn(
+        'group fixed bottom-[64px] right-3 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_8px_24px_rgba(37,211,102,0.45)] transition-all duration-300 hover:scale-110 active:scale-95 md:bottom-5 md:right-5',
+        visible
+          ? 'translate-y-0 scale-100 opacity-100 pointer-events-auto'
+          : 'translate-y-4 scale-90 opacity-0 pointer-events-none'
+      )}
     >
       {/* Subtle ambient pulse */}
       <span
