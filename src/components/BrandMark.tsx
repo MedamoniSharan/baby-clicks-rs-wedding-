@@ -12,7 +12,7 @@ export const BrandMark: React.FC<BrandMarkProps> = ({
 }) => {
   const heightClasses = {
     sm: 'h-14 sm:h-16',
-    md: 'h-14 sm:h-[66px]',
+    md: 'h-[64px] sm:h-[82px]',
     lg: 'h-20 sm:h-24',
     xl: 'h-28 sm:h-36 md:h-40',
   };

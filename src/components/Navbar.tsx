@@ -73,16 +73,21 @@ export const Navbar: React.FC<NavbarProps> = ({ onBookClick, onGalleryClick }) =
           <div className="grid grid-cols-[1fr_auto_1fr] items-center">
             <div aria-hidden="true" />
 
-            {/* Centered Transparent Logo (no white background box) */}
+            {/* Centered Transparent Logo (feathered light halo on hero, zero box) */}
             <div className="flex items-center justify-center">
               <Link
                 to="/"
-                className="inline-flex items-center justify-center focus:outline-none transition-transform duration-300 hover:scale-[1.03]"
+                className={cn(
+                  'inline-flex items-center justify-center px-5 py-1 focus:outline-none transition-transform duration-300 hover:scale-[1.03]',
+                  useLightText &&
+                    'bg-[radial-gradient(closest-side,rgba(255,255,255,0.86)_0%,rgba(255,255,255,0.48)_58%,transparent_100%)]'
+                )}
               >
                 <BrandMark
                   size="md"
                   className={cn(
-                    useLightText && 'drop-shadow-[0_2px_10px_rgba(255,255,255,0.65)]'
+                    useLightText &&
+                      '[filter:drop-shadow(0_0_5px_rgba(255,255,255,0.95))_drop-shadow(0_2px_12px_rgba(255,255,255,0.85))]'
                   )}
                 />
               </Link>

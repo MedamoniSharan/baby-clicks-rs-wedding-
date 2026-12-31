@@ -9,14 +9,14 @@ interface HeroSectionProps {
 
 const HERO_SLIDES = [
   {
-    src: '/images/maternity-bump.jpg',
-    alt: 'Expectant mother in flowing blush silk maternity gown at Baby Clicks Studio',
-    objectPos: 'object-[50%_20%]',
-  },
-  {
     src: '/images/hero-newborn.jpg',
     alt: 'Tender hands cradling a sleeping newborn baby wrapped in cream knitwear',
     objectPos: 'object-center',
+  },
+  {
+    src: '/images/maternity-bump.jpg',
+    alt: 'Expectant mother in flowing blush silk maternity gown at Baby Clicks Studio',
+    objectPos: 'object-[50%_20%]',
   },
   {
     src: '/images/pricing-newborn-sleep.jpg',
