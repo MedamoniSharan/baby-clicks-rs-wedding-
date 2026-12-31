@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Navbar } from './components/Navbar';
@@ -12,11 +13,14 @@ import { BookingModal } from './components/BookingModal';
 import { GalleryModal } from './components/GalleryModal';
 import { IntroLoader } from './components/IntroLoader';
 import { WhatsAppFloat } from './components/WhatsAppFloat';
+import { CategoryPage } from './pages/CategoryPage';
+import { CATEGORY_PAGES } from './data/routesData';
 
 gsap.registerPlugin(ScrollTrigger);
 
 export function App() {
   const rootRef = useRef<HTMLDivElement>(null);
+  const location = useLocation();
   const [introDone, setIntroDone] = useState(false);
   const [bookingOpen, setBookingOpen] = useState(false);
   const [selectedPackage, setSelectedPackage] = useState('consultation');
@@ -31,11 +35,16 @@ export function App() {
     setBookingOpen(true);
   };
 
+  // Scroll to top cleanly when navigating between routes
   useEffect(() => {
-    if (!introDone) return;
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+    ScrollTrigger.refresh();
+  }, [location.pathname]);
+
+  useEffect(() => {
+    if (!introDone || location.pathname !== '/') return;
 
     const ctx = gsap.context(() => {
-      // 1. Hero entrance stagger synced cleanly right after intro curtain lifts
       gsap.from('.hero-stagger', {
         y: 26,
         opacity: 0,
@@ -44,26 +53,6 @@ export function App() {
         ease: 'power3.out',
       });
 
-      gsap.from('.hero-photo-reveal', {
-        scale: 0.96,
-        opacity: 0,
-        duration: 1.1,
-        delay: 0.15,
-        ease: 'power3.out',
-      });
-
-      // 2. Subtle continuous levitation on floating glass UI cards
-      gsap.utils.toArray<HTMLElement>('.hero-float').forEach((card, i) => {
-        gsap.to(card, {
-          y: i % 2 === 0 ? -8 : 8,
-          duration: 3.2 + i * 0.45,
-          repeat: -1,
-          yoyo: true,
-          ease: 'sine.inOut',
-        });
-      });
-
-      // 3. Scroll-driven multi-depth GSAP parallax across hero, feature cards & testimonials
       gsap.utils.toArray<HTMLElement>('[data-parallax]').forEach((el) => {
         const speed = parseFloat(el.dataset.parallax || '0.1');
         gsap.to(el, {
@@ -78,7 +67,6 @@ export function App() {
         });
       });
 
-      // 4. Smooth scroll reveal-up animations
       gsap.utils.toArray<HTMLElement>('.reveal-up').forEach((el) => {
         gsap.from(el, {
           y: 30,
@@ -95,7 +83,20 @@ export function App() {
     }, rootRef);
 
     return () => ctx.revert();
-  }, [introDone]);
+  }, [introDone, location.pathname]);
+
+  const homePage = (
+    <main>
+      <HeroSection
+        onBookConsult={() => openBooking('consultation')}
+        onExploreGallery={() => setGalleryOpen(true)}
+      />
+      <FeatureSplitSection />
+      <PartnersArcSection />
+      <PricingSection onSelectPackage={(pkgId) => openBooking(pkgId)} />
+      <TestimonialsSection />
+    </main>
+  );
 
   return (
     <div ref={rootRef} className="min-h-screen bg-white text-[#231112] pb-14 md:pb-0">
@@ -105,16 +106,25 @@ export function App() {
         onGalleryClick={() => setGalleryOpen(true)}
       />
 
-      <main>
-        <HeroSection
-          onBookConsult={() => openBooking('consultation')}
-          onExploreGallery={() => setGalleryOpen(true)}
-        />
-        <FeatureSplitSection />
-        <PartnersArcSection />
-        <PricingSection onSelectPackage={(pkgId) => openBooking(pkgId)} />
-        <TestimonialsSection />
-      </main>
+      <Routes>
+        <Route path="/" element={homePage} />
+        {Object.entries(CATEGORY_PAGES).map(([routePath, content]) => (
+          <Route
+            key={routePath}
+            path={routePath}
+            element={
+              <main>
+                <CategoryPage
+                  content={content}
+                  onBookSession={(pkgId) => openBooking(pkgId)}
+                  onOpenGallery={() => setGalleryOpen(true)}
+                />
+              </main>
+            }
+          />
+        ))}
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
 
       <FooterSection
         onOpenBooking={() => openBooking('consultation')}

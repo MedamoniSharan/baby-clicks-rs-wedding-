@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { BrandMark } from './BrandMark';
 
 interface FooterSectionProps {
@@ -77,92 +78,82 @@ export const FooterSection: React.FC<FooterSectionProps> = ({
           </h2>
           <ul className="m-0 flex w-full list-none flex-col gap-[15px] p-0 text-[14px] leading-[22.4px]">
             <li>
-              <a href="#home" className="text-black no-underline transition-opacity hover:opacity-65">
+              <Link to="/" className="text-black no-underline transition-opacity hover:opacity-65">
                 Home
-              </a>
+              </Link>
             </li>
             <li>
-              <a
-                href="#features"
+              <Link
+                to="/maternity-photoshoot"
                 className="text-black no-underline transition-opacity hover:opacity-65"
               >
-                Sessions
-              </a>
+                Maternity Photoshoot
+              </Link>
             </li>
             <li>
-              <a
-                href="#pricing"
+              <Link
+                to="/newborn-photoshoot"
                 className="text-black no-underline transition-opacity hover:opacity-65"
               >
-                Packages
-              </a>
+                Newborn Baby Photoshoot
+              </Link>
             </li>
             <li>
-              <button
-                type="button"
-                onClick={onOpenGallery}
-                className="cursor-pointer border-0 bg-transparent p-0 text-left text-[14px] leading-[22.4px] text-black transition-opacity hover:opacity-65"
-              >
-                Client Galleries
-              </button>
-            </li>
-            <li>
-              <button
-                type="button"
-                onClick={onOpenBooking}
-                className="cursor-pointer border-0 bg-transparent p-0 text-left text-[14px] leading-[22.4px] text-black transition-opacity hover:opacity-65"
-              >
-                Book Session
-              </button>
-            </li>
-            <li>
-              <a
-                href="#pricing"
+              <Link
+                to="/pre-birthday-photoshoot"
                 className="text-black no-underline transition-opacity hover:opacity-65"
               >
-                Reviews
-              </a>
+                Pre-Birthday Photoshoot
+              </Link>
+            </li>
+            <li>
+              <Link
+                to="/birthday-shoots"
+                className="text-black no-underline transition-opacity hover:opacity-65"
+              >
+                Birthday Shoots
+              </Link>
             </li>
           </ul>
         </div>
 
-        {/* Column 3: Packages */}
+        {/* Column 3: Ceremonies & Themes */}
         <div className="flex min-w-0 flex-col items-start justify-start gap-5">
           <h2 className="m-0 text-[16px] font-bold leading-[16px] tracking-[-0.8px] text-black">
             Sessions
           </h2>
           <ul className="m-0 flex w-full list-none flex-col gap-[15px] p-0 text-[14px] leading-[16.8px] tracking-[-0.28px]">
             <li>
-              <a
-                href="#pricing"
+              <Link
+                to="/maternity-photoshoot/sreemantham"
                 className="text-black no-underline transition-opacity hover:opacity-65"
               >
-                Mini Milestone
-              </a>
+                Sreemantham
+              </Link>
             </li>
             <li>
-              <a
-                href="#pricing"
+              <Link
+                to="/newborn-photoshoot/annaprasana"
                 className="text-black no-underline transition-opacity hover:opacity-65"
               >
-                Maternity Glow
-              </a>
+                Annaprasana
+              </Link>
             </li>
             <li>
-              <a
-                href="#pricing"
+              <Link
+                to="/pre-birthday-photoshoot/baby-boy"
                 className="text-black no-underline transition-opacity hover:opacity-65"
               >
-                Newborn Heirloom
-              </a>
+                Pre-Birthday · Baby Boy
+              </Link>
             </li>
             <li>
-              <a
-                href="#features"
+              <Link
+                to="/pre-birthday-photoshoot/baby-girl"
                 className="text-black no-underline transition-opacity hover:opacity-65"
               >
-                Studio Prep Guide
-              </a>
+                Pre-Birthday · Baby Girl
+              </Link>
             </li>
             <li>
               <button
@@ -170,7 +161,7 @@ export const FooterSection: React.FC<FooterSectionProps> = ({
                 onClick={onOpenGallery}
                 className="cursor-pointer border-0 bg-transparent p-0 text-left text-[14px] leading-[16.8px] tracking-[-0.28px] text-black transition-opacity hover:opacity-65"
               >
-                Silk Gowns
+                Client Galleries
               </button>
             </li>
           </ul>

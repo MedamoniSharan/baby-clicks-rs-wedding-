@@ -1,56 +1,43 @@
 import React, { useEffect, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { Camera, ChevronDown, Mail, MapPin, Menu, Phone, Share2, X } from 'lucide-react';
 import { BrandMark } from './BrandMark';
 import { BadgePillButton, cn } from './ui/Buttons';
+import { NAV_STRUCTURE } from '../data/routesData';
 
 interface NavbarProps {
   onBookClick: () => void;
   onGalleryClick: () => void;
 }
 
-const NAV_ITEMS = [
-  { id: 'home', label: 'HOME', hasChevron: false },
-  { id: 'features', label: 'ABOUT', hasChevron: false },
-  { id: 'portfolio', label: 'PORTFOLIO', hasChevron: true },
-  { id: 'pricing', label: 'PRICING', hasChevron: false },
-  { id: 'contact', label: 'CONTACT', hasChevron: false },
-];
-
 export const Navbar: React.FC<NavbarProps> = ({ onBookClick, onGalleryClick }) => {
-  const [activeId, setActiveId] = useState('home');
+  const location = useLocation();
+  const isHomePage = location.pathname === '/';
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 40);
-      const offsets = ['home', 'features', 'pricing', 'contact'].map((id) => {
-        const el = document.getElementById(id);
-        if (!el) return { id, top: Infinity };
-        return { id, top: Math.abs(el.getBoundingClientRect().top - 140) };
-      });
-      offsets.sort((a, b) => a.top - b.top);
-      if (offsets[0] && offsets[0].top < 600) {
-        setActiveId(offsets[0].id);
-      }
     };
-
+    onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const handleNavClick = (id: string) => {
+  // Close mobile menu and dropdowns whenever route changes
+  useEffect(() => {
     setMobileOpen(false);
-    if (id === 'portfolio') {
-      onGalleryClick();
-      return;
-    }
-    setActiveId(id);
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    setOpenDropdown(null);
+  }, [location.pathname]);
+
+  const useLightText = isHomePage && !scrolled;
+
+  const isPathActive = (path: string, children?: { path: string }[]) => {
+    if (location.pathname === path) return true;
+    return children?.some((c) => location.pathname === c.path) ?? false;
   };
 
   const handleShare = async () => {
@@ -67,7 +54,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onBookClick, onGalleryClick }) =
         setTimeout(() => setCopied(false), 1800);
       }
     } catch {
-      // Ignore user-cancelled share dialog
+      // Ignore cancelled share
     }
   };
 
@@ -76,127 +63,212 @@ export const Navbar: React.FC<NavbarProps> = ({ onBookClick, onGalleryClick }) =
       <header
         className={cn(
           'fixed inset-x-0 top-0 z-50 transition-all duration-300',
-          scrolled
-            ? 'bg-white/92 backdrop-blur-xl border-b border-black/[0.06] py-2.5 shadow-[0_6px_30px_-14px_rgba(35,17,18,0.1)]'
-            : 'bg-gradient-to-b from-black/40 via-black/15 to-transparent py-4 lg:py-5'
+          useLightText
+            ? 'bg-gradient-to-b from-black/45 via-black/20 to-transparent py-3'
+            : 'bg-white/95 backdrop-blur-xl border-b border-[#F1E4E8] py-2.5 shadow-[0_6px_30px_-14px_rgba(35,17,18,0.1)]'
         )}
       >
-        <div className="mx-auto grid max-w-[1360px] grid-cols-[1fr_auto_1fr] items-center px-5 sm:px-8 lg:px-10">
-          {/* Left: Desktop Single-Row Nav (empty balance spacer on mobile) */}
-          <div className="flex items-center justify-start">
-            <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-5 xl:gap-7">
-              {NAV_ITEMS.map((item) => {
-                const isActive = activeId === item.id;
-                return (
-                  <button
-                    key={item.id}
-                    onClick={() => handleNavClick(item.id)}
-                    className={cn(
-                      'group relative inline-flex items-center gap-1 py-1.5 text-[12px] font-medium tracking-[0.08em] transition-colors cursor-pointer',
-                      scrolled ? 'text-[#231112]' : 'text-white drop-shadow-[0_1px_4px_rgba(0,0,0,0.5)]'
-                    )}
-                  >
-                    <span
-                      aria-hidden="true"
-                      className={cn(
-                        'pointer-events-none absolute inset-x-0 top-0 h-[1.5px] origin-left scale-x-0 transition-transform duration-300 group-hover:scale-x-100',
-                        scrolled ? 'bg-[#231112]' : 'bg-white',
-                        isActive && 'scale-x-100'
-                      )}
-                    />
-                    <span>{item.label}</span>
-                    {item.hasChevron && <ChevronDown className="h-3.5 w-3.5 opacity-85" />}
-                    <span
-                      aria-hidden="true"
-                      className={cn(
-                        'pointer-events-none absolute inset-x-0 bottom-0 h-[1.5px] origin-right scale-x-0 transition-transform duration-300 group-hover:scale-x-100',
-                        scrolled ? 'bg-[#231112]' : 'bg-white',
-                        isActive && 'scale-x-100'
-                      )}
-                    />
-                  </button>
-                );
-              })}
-            </nav>
-          </div>
+        <div className="mx-auto max-w-[1360px] px-4 sm:px-8">
+          {/* Top Row: Centered Transparent Logo + Right Actions */}
+          <div className="grid grid-cols-[1fr_auto_1fr] items-center">
+            <div aria-hidden="true" />
 
-          {/* Center: Transparent Logo (no white background box) */}
-          <div className="flex items-center justify-center">
-            <a
-              href="#home"
-              onClick={(e) => {
-                e.preventDefault();
-                handleNavClick('home');
-              }}
-              className="inline-flex items-center justify-center focus:outline-none transition-transform duration-300 hover:scale-[1.03]"
-            >
-              <BrandMark
-                size="md"
+            {/* Centered Transparent Logo (no white background box) */}
+            <div className="flex items-center justify-center">
+              <Link
+                to="/"
+                className="inline-flex items-center justify-center focus:outline-none transition-transform duration-300 hover:scale-[1.03]"
+              >
+                <BrandMark
+                  size="md"
+                  className={cn(
+                    useLightText && 'drop-shadow-[0_2px_10px_rgba(255,255,255,0.65)]'
+                  )}
+                />
+              </Link>
+            </div>
+
+            {/* Right: Share + 21st.dev Book Now Pill (Desktop) & MENU Trigger (Mobile) */}
+            <div className="flex items-center justify-end gap-4">
+              <button
+                type="button"
+                onClick={handleShare}
+                title={copied ? 'Link copied!' : 'Share Baby Clicks Studio'}
+                aria-label="Share studio link"
                 className={cn(
-                  !scrolled && 'drop-shadow-[0_2px_10px_rgba(255,255,255,0.65)]'
+                  'hidden lg:inline-flex items-center justify-center p-1.5 transition-opacity hover:opacity-75 cursor-pointer',
+                  useLightText
+                    ? 'text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.4)]'
+                    : 'text-[#231112]'
                 )}
-              />
-            </a>
+              >
+                <Share2 className="h-4 w-4" />
+              </button>
+
+              <BadgePillButton
+                onClick={onBookClick}
+                icon={<Camera className="h-3.5 w-3.5" />}
+                className="hidden lg:inline-flex"
+              >
+                Book Now
+              </BadgePillButton>
+
+              <button
+                type="button"
+                onClick={() => setMobileOpen((v) => !v)}
+                aria-label="Toggle navigation menu"
+                className={cn(
+                  'inline-flex items-center gap-2 py-1.5 text-[14px] tracking-[0.06em] lg:hidden cursor-pointer',
+                  useLightText
+                    ? 'text-white drop-shadow-[0_1px_4px_rgba(0,0,0,0.6)]'
+                    : 'text-[#231112]'
+                )}
+              >
+                {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+                <span className="font-serif text-[13.5px]">MENU</span>
+              </button>
+            </div>
           </div>
 
-          {/* Right: Share + Sage-Green Contact Us CTA (Desktop) & MENU Trigger (Mobile) */}
-          <div className="flex items-center justify-end gap-5">
-            <button
-              type="button"
-              onClick={handleShare}
-              title={copied ? 'Link copied!' : 'Share Baby Clicks Studio'}
-              aria-label="Share studio link"
-              className={cn(
-                'hidden lg:inline-flex items-center justify-center p-1.5 transition-opacity hover:opacity-75 cursor-pointer',
-                scrolled ? 'text-[#231112]' : 'text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.4)]'
-              )}
-            >
-              <Share2 className="h-4 w-4" />
-            </button>
+          {/* Second Row (Desktop): Sketch-Matched Divided Route Bar */}
+          <nav
+            aria-label="Primary photography categories"
+            className={cn(
+              'mt-2 hidden lg:flex items-center justify-center gap-1 pt-1.5 border-t',
+              useLightText ? 'border-white/20' : 'border-[#F1E4E8]'
+            )}
+          >
+            {NAV_STRUCTURE.map((item, idx) => {
+              const active = isPathActive(item.path, item.children);
+              const hasChildren = Boolean(item.children?.length);
 
-            <BadgePillButton
-              onClick={onBookClick}
-              icon={<Camera className="h-3.5 w-3.5" />}
-              className="hidden lg:inline-flex"
-            >
-              Book Now
-            </BadgePillButton>
+              return (
+                <React.Fragment key={item.path}>
+                  {idx > 0 && (
+                    <span
+                      aria-hidden="true"
+                      className={cn(
+                        'mx-2.5 h-3.5 w-px',
+                        useLightText ? 'bg-white/35' : 'bg-[#DECED3]'
+                      )}
+                    />
+                  )}
 
-            {/* Mobile Hamburger + MENU label matching thekidsphotos */}
-            <button
-              type="button"
-              onClick={() => setMobileOpen((v) => !v)}
-              aria-label="Toggle navigation menu"
-              className={cn(
-                'inline-flex items-center gap-2 py-1.5 text-[14px] tracking-[0.06em] lg:hidden cursor-pointer',
-                scrolled
-                  ? 'text-[#231112]'
-                  : 'text-white drop-shadow-[0_1px_4px_rgba(0,0,0,0.6)]'
-              )}
-            >
-              {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-              <span className="font-serif text-[13.5px]">MENU</span>
-            </button>
-          </div>
+                  <div
+                    className="relative"
+                    onMouseEnter={() => hasChildren && setOpenDropdown(item.path)}
+                    onMouseLeave={() => hasChildren && setOpenDropdown(null)}
+                  >
+                    <Link
+                      to={item.path}
+                      className={cn(
+                        'group relative inline-flex items-center gap-1.5 px-2 py-1.5 text-[12.5px] font-medium tracking-[0.02em] transition-colors',
+                        useLightText
+                          ? 'text-white/95 hover:text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.5)]'
+                          : 'text-[#5A494B] hover:text-[#231112]',
+                        active &&
+                          (useLightText ? 'text-white font-semibold' : 'text-[#231112] font-semibold')
+                      )}
+                    >
+                      <span>{item.label}</span>
+                      {hasChildren && (
+                        <ChevronDown
+                          className={cn(
+                            'h-3.5 w-3.5 transition-transform duration-200',
+                            openDropdown === item.path && 'rotate-180'
+                          )}
+                        />
+                      )}
+                      {/* Crisp underline indicator */}
+                      <span
+                        aria-hidden="true"
+                        className={cn(
+                          'pointer-events-none absolute inset-x-2 bottom-0 h-[1.5px] origin-left transition-transform duration-250',
+                          useLightText ? 'bg-white' : 'bg-[#C46B84]',
+                          active ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
+                        )}
+                      />
+                    </Link>
+
+                    {/* Frosted Sub-Route Dropdown */}
+                    {hasChildren && openDropdown === item.path && (
+                      <div className="absolute left-1/2 top-full z-50 w-[265px] -translate-x-1/2 pt-2">
+                        <div className="rounded-2xl border border-[#F1E2E6] bg-white/96 p-2 shadow-[0_20px_48px_-14px_rgba(35,17,18,0.22)] backdrop-blur-xl">
+                          {item.children!.map((sub) => {
+                            const subActive = location.pathname === sub.path;
+                            return (
+                              <Link
+                                key={sub.path}
+                                to={sub.path}
+                                className={cn(
+                                  'block rounded-xl px-3.5 py-2.5 transition-colors',
+                                  subActive
+                                    ? 'bg-[#FDF0F4] text-[#231112]'
+                                    : 'text-[#3A2B2D] hover:bg-[#FAF4F6]'
+                                )}
+                              >
+                                <p className="text-[13px] font-semibold">{sub.label}</p>
+                                <p className="mt-0.5 text-[11px] text-[#8B7A7C]">
+                                  {sub.tagline}
+                                </p>
+                              </Link>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </React.Fragment>
+              );
+            })}
+          </nav>
         </div>
 
-        {/* Mobile Dropdown Drawer */}
+        {/* Mobile Drawer with Accordion Sub-Routes */}
         {mobileOpen && (
-          <div className="mx-5 mt-3 rounded-2xl border border-black/10 bg-white/95 p-4 text-[#231112] backdrop-blur-xl shadow-2xl lg:hidden">
-            <div className="flex flex-col gap-1">
-              {NAV_ITEMS.map((item) => (
-                <button
-                  key={item.id}
-                  onClick={() => handleNavClick(item.id)}
-                  className={cn(
-                    'flex items-center justify-between rounded-xl px-4 py-2.5 text-left text-xs font-medium tracking-[0.08em] transition-colors',
-                    activeId === item.id ? 'bg-[#F4F2F2] text-[#231112]' : 'text-[#5A4E50]'
-                  )}
-                >
-                  <span>{item.label}</span>
-                  {item.hasChevron && <ChevronDown className="h-3.5 w-3.5 opacity-60" />}
-                </button>
-              ))}
+          <div className="mx-4 mt-3 max-h-[75vh] overflow-y-auto rounded-2xl border border-black/10 bg-white/96 p-4 text-[#231112] backdrop-blur-xl shadow-2xl lg:hidden">
+            <div className="flex flex-col gap-1.5">
+              {NAV_STRUCTURE.map((item) => {
+                const active = isPathActive(item.path, item.children);
+                return (
+                  <div key={item.path} className="rounded-xl border border-transparent">
+                    <Link
+                      to={item.path}
+                      className={cn(
+                        'flex items-center justify-between rounded-xl px-3.5 py-2.5 text-[13px] font-semibold transition-colors',
+                        active
+                          ? 'bg-[#FDF0F4] text-[#231112]'
+                          : 'text-[#4A3A3C] hover:bg-[#FAF4F6]'
+                      )}
+                    >
+                      <span>{item.label}</span>
+                      {item.children && (
+                        <ChevronDown className="h-3.5 w-3.5 text-[#9E5268]" />
+                      )}
+                    </Link>
+
+                    {item.children && (
+                      <div className="ml-4 mt-1 flex flex-col gap-1 border-l border-[#EED9E0] pl-3">
+                        {item.children.map((sub) => (
+                          <Link
+                            key={sub.path}
+                            to={sub.path}
+                            className={cn(
+                              'rounded-lg px-3 py-2 text-[12.5px] font-medium transition-colors',
+                              location.pathname === sub.path
+                                ? 'bg-[#FBE6EC] text-[#231112]'
+                                : 'text-[#7A686A] hover:bg-[#FAF4F6]'
+                            )}
+                          >
+                            ↳ {sub.label}
+                          </Link>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+
               <div className="pt-2">
                 <BadgePillButton
                   onClick={() => {
@@ -214,7 +286,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onBookClick, onGalleryClick }) =
         )}
       </header>
 
-      {/* Mobile Fixed Bottom Action Bar (CALL / EMAIL / GALLERY / BOOK) matching thekidsphotos */}
+      {/* Mobile Fixed Bottom Action Bar */}
       <div className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 border-t border-white/10 bg-[#1F2222]/95 py-2 text-white backdrop-blur-md md:hidden">
         <a
           href="tel:9963081244"
