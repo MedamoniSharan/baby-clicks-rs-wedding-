@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-script: "Caveat", cursive;
+  --color-espresso: #231112;
+  --color-espresso-deep: #1a0b0c;
+  --color-rose-muted: #988789;
+  --color-blush-50: #fdf7f8;
+  --color-blush-100: #f9eaee;
+  --color-blush-200: #f3d4dc;
+  --color-blush-300: #eab9c6;
+  --color-blush-400: #dc92a6;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    color: #231112;
+    background-color: #ffffff;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+}
+
+/* 21st.dev style specular shimmer keyframes */
+@keyframes shimmer-sweep {
+  0% {
+    transform: translateX(-140%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(240%) skewX(-18deg);
+  }
+}
+
+@keyframes petal-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translate3d(14px, -18px, 0) rotate(28deg);
+    opacity: 0.8;
+  }
+}
+
+.animate-shimmer-sweep {
+  animation: shimmer-sweep 3.6s cubic-bezier(0.25, 1, 0.5, 1) infinite;
+}
+
+.animate-petal {
+  animation: petal-drift 7s ease-in-out infinite;
+}
+
+/* Frosted glass card styles matching reference */
+.glass-card {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 20px 45px -16px rgba(92, 43, 55, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.glass-card-soft {
+  background: rgba(255, 255, 255, 0.58);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 16px 36px -14px rgba(92, 43, 55, 0.12);
+}
+
+/* Atmospheric hero & testimonial soft edge fades */
+.blush-edge-fade {
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    black 12%,
+    black 86%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    black 12%,
+    black 86%,
+    transparent 100%
+  );
+}
