@@ -83,20 +83,6 @@ export function App() {
           },
         });
       });
-
-      // 5. Orbital badge gentle staggered entrance
-      gsap.from('.arc-node', {
-        scale: 0.75,
-        opacity: 0,
-        duration: 0.65,
-        stagger: 0.07,
-        ease: 'back.out(1.6)',
-        scrollTrigger: {
-          trigger: '.arc-node',
-          start: 'top 88%',
-          once: true,
-        },
-      });
     }, rootRef);
 
     return () => ctx.revert();
