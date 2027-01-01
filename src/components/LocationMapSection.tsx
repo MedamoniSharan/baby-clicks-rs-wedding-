@@ -15,7 +15,7 @@ export const LocationMapSection: React.FC = () => {
       className="relative bg-gradient-to-b from-white via-[#F6F3F2] to-[#EDECEB] py-14 sm:py-20 text-[#231112]"
     >
       <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
-        <div className="grid grid-cols-1 items-center gap-8 rounded-[30px] border border-black/[0.05] bg-white/80 p-6 backdrop-blur-md shadow-[0_24px_60px_-24px_rgba(35,17,18,0.12)] sm:p-10 lg:grid-cols-12 lg:gap-10">
+        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
           {/* Left: Studio Address & Directions */}
           <div className="lg:col-span-5">
             <p className="text-[10.5px] font-semibold uppercase tracking-[0.2em] text-[#9A898B]">
