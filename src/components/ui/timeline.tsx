@@ -69,6 +69,8 @@ export type TimelineProps = {
   backgroundColor?: string;
   imageUrl?: string;
   imageAlt?: string;
+  endImageUrl?: string;
+  endImageAlt?: string;
   topItems?: JourneyItem[];
   bottomItems?: JourneyItem[];
   /** Reveal animation duration, in seconds. */
@@ -160,6 +162,8 @@ export default function Timeline({
   backgroundColor = "#FAF6F7",
   imageUrl = "/images/hero-newborn.jpg",
   imageAlt = "Baby Clicks Studio newborn photography cradle",
+  endImageUrl = "/images/stock/baby-girl-floral.jpg",
+  endImageAlt = "Smiling baby portrait at Baby Clicks Studio",
   topItems = defaultTopJourneyData,
   bottomItems = defaultBottomJourneyData,
   duration,
@@ -352,22 +356,22 @@ export default function Timeline({
       const positions: ReadonlyArray<readonly [number, number]> =
         window.innerWidth < 600
           ? [
-              [22, 32],
+              [14, 24],
+              [21, 31],
               [28, 38],
-              [36, 46],
-              [45, 55],
-              [52, 62],
-              [60, 70],
-              [69, 79],
+              [35, 45],
+              [42, 52],
+              [49, 59],
+              [56, 66],
             ]
           : [
-              [6, 26],
-              [16, 36],
-              [26, 46],
-              [35, 55],
-              [45, 65],
-              [55, 75],
-              [65, 85],
+              [4, 20],
+              [12, 28],
+              [20, 36],
+              [28, 44],
+              [36, 52],
+              [44, 60],
+              [52, 68],
             ];
 
       items.forEach((item, index) => {
@@ -400,7 +404,7 @@ export default function Timeline({
       <div className="sticky top-0 flex h-screen w-full items-center overflow-hidden pt-[100px] pb-8 sm:pt-[136px] sm:pb-10">
         <div
           ref={wholeSliderRef}
-          className="mr-[2vw] flex h-[56vh] min-h-[400px] max-h-[540px] w-[240vw] items-center gap-[5vw] px-[5vw] max-[600px]:h-[64vh] max-[600px]:min-h-[400px] max-[600px]:w-[800vw] max-[600px]:px-[7vw]"
+          className="mr-[2vw] flex h-[56vh] min-h-[400px] max-h-[540px] w-[265vw] items-center gap-[5vw] px-[5vw] max-[600px]:h-[64vh] max-[600px]:min-h-[400px] max-[600px]:w-[860vw] max-[600px]:px-[7vw]"
         >
           <div className="h-full w-[30vw] shrink-0 overflow-hidden rounded-[1.2vw] max-[600px]:h-[65vw] max-[600px]:w-[85vw] max-[600px]:rounded-[5vw]">
             <img
@@ -513,6 +517,16 @@ export default function Timeline({
                 ))}
               </div>
             </div>
+          </div>
+
+          {/* Closing Baby Portrait at the end of the timeline */}
+          <div className="h-full w-[28vw] shrink-0 overflow-hidden rounded-[1.2vw] shadow-[0_20px_50px_-15px_rgba(35,17,18,0.2)] ring-1 ring-black/[0.06] max-[600px]:h-[65vw] max-[600px]:w-[82vw] max-[600px]:rounded-[5vw]">
+            <img
+              src={endImageUrl}
+              alt={endImageAlt}
+              draggable={false}
+              className="h-full w-full object-cover object-[50%_20%]"
+            />
           </div>
         </div>
       </div>

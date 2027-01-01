@@ -107,6 +107,8 @@ export function App() {
         activeColor="#C96480"
         imageUrl="/images/hero-newborn.jpg"
         imageAlt="Sleeping newborn wrapped in cream knitwear at Baby Clicks Studio"
+        endImageUrl="/images/stock/baby-girl-floral.jpg"
+        endImageAlt="Smiling baby girl portrait in floral dress at Baby Clicks Studio"
       />
       <PricingSection onSelectPackage={(pkgId) => openBooking(pkgId)} />
       <TestimonialsSection />
