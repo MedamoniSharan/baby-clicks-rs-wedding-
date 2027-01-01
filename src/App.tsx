@@ -10,6 +10,7 @@ import { PricingSection } from './components/PricingSection';
 import { TestimonialsSection } from './components/TestimonialsSection';
 import { TiltedShowcaseSection } from './components/TiltedShowcaseSection';
 import { MilestonesSection } from './components/MilestonesSection';
+import Timeline from './components/ui/timeline';
 import { FooterSection } from './components/FooterSection';
 import { BookingModal } from './components/BookingModal';
 import { GalleryModal } from './components/GalleryModal';
@@ -97,6 +98,16 @@ export function App() {
       <TiltedShowcaseSection onOpenGallery={() => setGalleryOpen(true)} />
       <MilestonesSection onBookStage={(pkgId) => openBooking(pkgId)} />
       <PartnersArcSection />
+      <Timeline
+        title="Baby Clicks Storyline"
+        periodLabel="Maternity — Year 1+"
+        backgroundColor="#FAF6F7"
+        textColor="#231112"
+        mutedTextColor="#7A686A"
+        activeColor="#C96480"
+        imageUrl="/images/hero-newborn.jpg"
+        imageAlt="Sleeping newborn wrapped in cream knitwear at Baby Clicks Studio"
+      />
       <PricingSection onSelectPackage={(pkgId) => openBooking(pkgId)} />
       <TestimonialsSection />
     </main>
