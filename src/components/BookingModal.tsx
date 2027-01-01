@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from 'react';
-import { Calendar, CheckCircle2, MessageCircle, Sparkles, X } from 'lucide-react';
+import { Calendar, CheckCircle2, MapPin, MessageCircle, Sparkles, X } from 'lucide-react';
 import { EspressoShimmerButton, SoftGlassButton, cn } from './ui/Buttons';
 
 const WHATSAPP_NUMBER = '919963081244';
+const LOCATION_URL = 'https://maps.app.goo.gl/1eRiMqivaDg6QkXSA?g_st=ic';
 
 export interface BookingModalProps {
   open: boolean;
@@ -204,15 +205,26 @@ export const BookingModal: React.FC<BookingModalProps> = ({
               </div>
 
               <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
-                <a
-                  href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Hi Baby Clicks Studio! I would like to inquire about booking a photoshoot.')}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs font-medium text-[#1E8E49] hover:underline"
-                >
-                  <MessageCircle className="h-3.5 w-3.5" />
-                  Direct WhatsApp: 9963081244
-                </a>
+                <div className="flex flex-wrap items-center gap-3">
+                  <a
+                    href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Hi Baby Clicks Studio! I would like to inquire about booking a photoshoot.')}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-xs font-medium text-[#1E8E49] hover:underline"
+                  >
+                    <MessageCircle className="h-3.5 w-3.5" />
+                    Direct WhatsApp: 9963081244
+                  </a>
+                  <a
+                    href={LOCATION_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-xs font-medium text-[#7D6C6E] hover:text-[#231112] hover:underline"
+                  >
+                    <MapPin className="h-3.5 w-3.5 text-[#B85B75]" />
+                    Studio Map
+                  </a>
+                </div>
                 <div className="flex items-center gap-2.5">
                   <SoftGlassButton type="button" onClick={onClose}>
                     Cancel

@@ -1,11 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Camera, ChevronDown, Instagram, Menu, Share2, X } from 'lucide-react';
+import { Camera, ChevronDown, Instagram, MapPin, Menu, Share2, X } from 'lucide-react';
 import { BrandMark } from './BrandMark';
 import { BadgePillButton, cn } from './ui/Buttons';
 import { NAV_STRUCTURE } from '../data/routesData';
 
 const INSTAGRAM_URL = 'https://www.instagram.com/babyclicksstudio?evlk=d3FjNGJ4dTNwYWdk';
+const LOCATION_URL = 'https://maps.app.goo.gl/1eRiMqivaDg6QkXSA?g_st=ic';
 
 interface NavbarProps {
   onBookClick: () => void;
@@ -94,8 +95,24 @@ export const Navbar: React.FC<NavbarProps> = ({ onBookClick }) => {
               </Link>
             </div>
 
-            {/* Right: Instagram + Share + 21st.dev Book Now Pill (Desktop) & MENU Trigger (Mobile) */}
+            {/* Right: Location + Instagram + Share + 21st.dev Book Now Pill (Desktop) & MENU Trigger (Mobile) */}
             <div className="flex items-center justify-end gap-3 sm:gap-4">
+              <a
+                href={LOCATION_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                title="Studio Location on Google Maps"
+                aria-label="Baby Clicks Studio Location"
+                className={cn(
+                  'hidden lg:inline-flex items-center justify-center p-1.5 transition-opacity hover:opacity-75',
+                  useLightText
+                    ? 'text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.4)]'
+                    : 'text-[#231112]'
+                )}
+              >
+                <MapPin className="h-4 w-4" />
+              </a>
+
               <a
                 href={INSTAGRAM_URL}
                 target="_blank"
@@ -290,6 +307,27 @@ export const Navbar: React.FC<NavbarProps> = ({ onBookClick }) => {
                   </div>
                 );
               })}
+
+              <div className="flex items-center justify-between gap-2 px-3.5 pt-2 text-[12px] font-medium text-[#6E5D5F]">
+                <a
+                  href={LOCATION_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 hover:text-[#231112]"
+                >
+                  <MapPin className="h-3.5 w-3.5 text-[#B85B75]" />
+                  <span>Studio Location</span>
+                </a>
+                <a
+                  href={INSTAGRAM_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 hover:text-[#231112]"
+                >
+                  <Instagram className="h-3.5 w-3.5" />
+                  <span>@babyclicksstudio</span>
+                </a>
+              </div>
 
               <div className="pt-2">
                 <BadgePillButton

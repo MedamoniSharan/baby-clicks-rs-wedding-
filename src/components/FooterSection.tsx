@@ -1,11 +1,12 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Instagram, MessageCircle } from 'lucide-react';
+import { Instagram, MapPin, MessageCircle } from 'lucide-react';
 import { BrandMark } from './BrandMark';
 
 const INSTAGRAM_URL = 'https://www.instagram.com/babyclicksstudio?evlk=d3FjNGJ4dTNwYWdk';
 const WHATSAPP_URL =
   'https://wa.me/919963081244?text=Hi%20Baby%20Clicks%20Studio%2C%20I%20would%20like%20to%20book%20a%20photoshoot.';
+const LOCATION_URL = 'https://maps.app.goo.gl/1eRiMqivaDg6QkXSA?g_st=ic';
 
 interface FooterSectionProps {
   onOpenBooking: () => void;
@@ -289,6 +290,17 @@ export const FooterSection: React.FC<FooterSectionProps> = ({
               >
                 <Instagram className="h-4 w-4" />
                 <span>@babyclicksstudio</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href={LOCATION_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-[13.5px] text-black no-underline transition-opacity hover:opacity-65"
+              >
+                <MapPin className="h-4 w-4 text-[#B85B75]" />
+                <span>Studio Location</span>
               </a>
             </li>
           </ul>
