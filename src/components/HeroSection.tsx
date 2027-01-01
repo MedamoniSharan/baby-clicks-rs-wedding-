@@ -1,11 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { EspressoShimmerButton, SoftGlassButton, cn } from './ui/Buttons';
-
-interface HeroSectionProps {
-  onBookConsult: () => void;
-  onExploreGallery: () => void;
-}
+import { cn } from './ui/Buttons';
 
 const HERO_SLIDES = [
   {
@@ -30,10 +25,7 @@ const HERO_SLIDES = [
   },
 ];
 
-export const HeroSection: React.FC<HeroSectionProps> = ({
-  onBookConsult,
-  onExploreGallery,
-}) => {
+export const HeroSection: React.FC = () => {
   const [activeSlide, setActiveSlide] = useState(0);
 
   useEffect(() => {
@@ -53,7 +45,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
   return (
     <section id="home" className="relative w-full">
-      {/* 1. Full-Bleed 100vh Pure Photography Slideshow (matching thekidsphotos.com) */}
+      {/* Full-Bleed 100vh Pure Photography Slideshow */}
       <div className="group relative h-[100svh] min-h-[580px] w-full overflow-hidden bg-[#ECE6E8]">
         {HERO_SLIDES.map((slide, idx) => {
           const isActive = idx === activeSlide;
@@ -75,7 +67,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           );
         })}
 
-        {/* Hover-only Invisible 10% Edge Hit Zones & Minimal Thin Chevrons (no persistent dots) */}
+        {/* Hover-only Edge Hit Zones & Minimal Thin Chevrons */}
         <button
           type="button"
           onClick={prevSlide}
@@ -93,29 +85,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         >
           <ChevronRight className="h-7 w-7 sm:h-9 sm:w-9 drop-shadow-[0_2px_8px_rgba(0,0,0,0.45)]" strokeWidth={1.3} />
         </button>
-      </div>
-
-      {/* 2. Below-the-Fold Studio Headline & CTAs (matches thekidsphotos second band) */}
-      <div className="bg-[#F4F4F4] py-14 sm:py-20 px-5 text-center">
-        <div className="mx-auto max-w-[780px]">
-          <h1 className="hero-stagger text-[30px] sm:text-[46px] md:text-[52px] font-semibold leading-[1.1] tracking-[-0.03em] text-[#231112]">
-            Frames of Love — <span className="text-[#9A898B]">Newborn &amp; Maternity</span>
-            <br />
-            Stories <span className="text-[#9A898B]">by Baby Clicks Studio</span>
-          </h1>
-          <p className="hero-stagger mx-auto mt-4 max-w-[560px] text-[14px] sm:text-[15px] leading-relaxed text-[#6E5E60]">
-            Unhurried studio sessions bathed in soft natural light, organic knitwear, and timeless
-            silk gowns—preserving your family&apos;s earliest memories with tenderness.
-          </p>
-          <div className="hero-stagger mt-7 flex flex-wrap items-center justify-center gap-3">
-            <EspressoShimmerButton onClick={onBookConsult}>
-              Book Free Consult
-            </EspressoShimmerButton>
-            <SoftGlassButton onClick={onExploreGallery}>
-              Explore Galleries
-            </SoftGlassButton>
-          </div>
-        </div>
       </div>
     </section>
   );

@@ -4,6 +4,8 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
+import { PrettyIntroSection } from './components/PrettyIntroSection';
+import { PrettyPortfolioBands } from './components/PrettyPortfolioBands';
 import { FeatureSplitSection } from './components/FeatureSplitSection';
 import { PartnersArcSection } from './components/PartnersArcSection';
 import { PricingSection } from './components/PricingSection';
@@ -90,10 +92,12 @@ export function App() {
 
   const homePage = (
     <main>
-      <HeroSection
+      <HeroSection />
+      <PrettyIntroSection
         onBookConsult={() => openBooking('consultation')}
         onExploreGallery={() => setGalleryOpen(true)}
       />
+      <PrettyPortfolioBands />
       <FeatureSplitSection />
       <TiltedShowcaseSection onOpenGallery={() => setGalleryOpen(true)} />
       <MilestonesSection onBookStage={(pkgId) => openBooking(pkgId)} />
