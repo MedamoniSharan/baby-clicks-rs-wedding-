@@ -12,7 +12,7 @@ export const PrettyIntroSection: React.FC<PrettyIntroSectionProps> = ({
 }) => {
   return (
     <section className="relative bg-white text-[#605E5E]">
-      <div className="mx-auto max-w-[980px] px-5 pt-14 pb-12 text-center sm:pt-16 sm:pb-16">
+      <div className="reveal-up mx-auto max-w-[980px] px-5 pt-14 pb-12 text-center sm:pt-16 sm:pb-16">
         <h1 className="font-serif text-[22px] font-bold uppercase tracking-[0.05em] text-[#605E5E] sm:text-[36px]">
           Baby Clicks Photography
         </h1>

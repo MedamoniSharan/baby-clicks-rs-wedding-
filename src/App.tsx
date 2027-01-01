@@ -72,18 +72,24 @@ export function App() {
         });
       });
 
+      // Bidirectional smooth GSAP fade-in & fade-out when scrolling up and down
       gsap.utils.toArray<HTMLElement>('.reveal-up').forEach((el) => {
-        gsap.from(el, {
-          y: 30,
-          opacity: 0,
-          duration: 0.85,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: el,
-            start: 'top 86%',
-            once: true,
-          },
-        });
+        gsap.fromTo(
+          el,
+          { y: 28, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.65,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: el,
+              start: 'top 90%',
+              end: 'bottom 10%',
+              toggleActions: 'play reverse play reverse',
+            },
+          }
+        );
       });
     }, rootRef);
 

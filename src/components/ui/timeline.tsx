@@ -196,18 +196,19 @@ export default function Timeline({
       if (!section) return;
 
       const isMobile = window.innerWidth < 600;
-      const slidePercent = isMobile ? -57 : -65;
-      const lineWidth = isMobile ? "65%" : "98%";
-      const lineStart = isMobile ? "top 30%" : "top 25%";
-      const slideEnd = isMobile ? "82% 50%" : "92% bottom";
-      const lineEnd = isMobile ? "80% 50%" : "92% bottom";
+      const slidePercent = isMobile ? -79 : -65;
+      const lineWidth = isMobile ? "82%" : "98%";
+      const lineStart = isMobile ? "top 25%" : "top 25%";
+      const slideEnd = isMobile ? "94% bottom" : "92% bottom";
+      const lineEnd = isMobile ? "92% bottom" : "92% bottom";
+      const scrubSmooth = isMobile ? 1.4 : 0.8;
 
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: section,
           start: "top top",
           end: slideEnd,
-          scrub: true,
+          scrub: scrubSmooth,
         },
         defaults: {
           ease: "none",
@@ -232,7 +233,7 @@ export default function Timeline({
           trigger: section,
           start: lineStart,
           end: lineEnd,
-          scrub: true,
+          scrub: scrubSmooth,
         },
       });
     },
@@ -310,7 +311,7 @@ export default function Timeline({
             trigger: section,
             start: `${startPos}% 30%`,
             end: `${endPos}% 50%`,
-            scrub: true,
+            scrub: window.innerWidth < 600 ? 1.2 : 0.6,
           },
         });
 
@@ -398,15 +399,15 @@ export default function Timeline({
     <section
       ref={sectionRef}
       id="journey"
-      className="relative h-[155vw] w-full max-[600px]:h-[250vh]"
+      className="relative h-[155vw] w-full max-[600px]:h-[420vh]"
       style={sectionStyle}
     >
       <div className="sticky top-0 flex h-screen w-full items-center overflow-hidden pt-[100px] pb-8 sm:pt-[136px] sm:pb-10">
         <div
           ref={wholeSliderRef}
-          className="mr-[2vw] flex h-[56vh] min-h-[400px] max-h-[540px] w-[265vw] items-center gap-[5vw] px-[5vw] max-[600px]:h-[64vh] max-[600px]:min-h-[400px] max-[600px]:w-[860vw] max-[600px]:px-[7vw]"
+          className="mr-[2vw] flex h-[56vh] min-h-[400px] max-h-[540px] w-[265vw] items-center gap-[5vw] px-[5vw] max-[600px]:h-[62vh] max-[600px]:min-h-[390px] max-[600px]:w-[540vw] max-[600px]:gap-[6vw] max-[600px]:px-[6vw]"
         >
-          <div className="h-full w-[30vw] shrink-0 overflow-hidden rounded-[1.2vw] max-[600px]:h-[65vw] max-[600px]:w-[85vw] max-[600px]:rounded-[5vw]">
+          <div className="h-full w-[30vw] shrink-0 overflow-hidden rounded-[1.2vw] max-[600px]:h-[60vw] max-[600px]:w-[74vw] max-[600px]:rounded-[5vw]">
             <img
               src={imageUrl}
               alt={imageAlt}
@@ -438,11 +439,11 @@ export default function Timeline({
                 </h2>
               </div>
 
-              <div className="flex h-full w-full gap-x-[15vw] max-[600px]:gap-x-[40vw]">
+              <div className="flex h-full w-full gap-x-[15vw] max-[600px]:gap-x-[16vw]">
                 {topItems.map((item) => (
                   <div
                     key={`top-${item.id}`}
-                    className="relative h-full w-[30vw] px-[3vw] max-[600px]:flex max-[600px]:w-[70vw] max-[600px]:flex-col max-[600px]:px-[7vw]"
+                    className="relative h-full w-[30vw] px-[3vw] max-[600px]:flex max-[600px]:w-[58vw] max-[600px]:flex-col max-[600px]:px-[5vw]"
                   >
                     <div className="absolute bottom-0 left-0 top-0 h-full w-full">
                       <div
@@ -483,11 +484,11 @@ export default function Timeline({
                 </p>
               </div>
 
-              <div className="ml-[7vw] flex h-full w-full gap-x-[20vw] max-[600px]:ml-[7vw] max-[600px]:gap-x-[40vw]">
+              <div className="ml-[7vw] flex h-full w-full gap-x-[20vw] max-[600px]:ml-[5vw] max-[600px]:gap-x-[16vw]">
                 {bottomItems.map((item) => (
                   <div
                     key={`bottom-${item.id}`}
-                    className="relative h-full w-[25vw] px-[3vw] max-[600px]:w-[70vw] max-[600px]:px-[7vw]"
+                    className="relative h-full w-[25vw] px-[3vw] max-[600px]:w-[58vw] max-[600px]:px-[5vw]"
                   >
                     <div className="absolute bottom-[-1%] left-0 h-full w-full">
                       <div

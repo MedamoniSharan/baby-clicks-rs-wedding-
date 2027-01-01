@@ -65,7 +65,7 @@ export const PrettyPortfolioBands: React.FC = () => {
           <div className="mx-auto grid max-w-[1040px] grid-cols-1 items-center gap-8 px-5 sm:px-8 md:grid-cols-12 md:gap-10">
             {/* Text Column: always first on mobile; alternates left/right on desktop */}
             <div
-              className={`order-1 flex flex-col items-center text-center md:col-span-6 ${
+              className={`reveal-up order-1 flex flex-col items-center text-center md:col-span-6 ${
                 band.reverseOnDesktop ? 'md:order-2' : 'md:order-1'
               }`}
             >
@@ -87,7 +87,7 @@ export const PrettyPortfolioBands: React.FC = () => {
 
             {/* Framed Photo Column: crisp 5px solid white border + soft drop shadow */}
             <div
-              className={`order-2 flex justify-center md:col-span-6 ${
+              className={`reveal-up order-2 flex justify-center md:col-span-6 ${
                 band.reverseOnDesktop ? 'md:order-1' : 'md:order-2'
               }`}
             >

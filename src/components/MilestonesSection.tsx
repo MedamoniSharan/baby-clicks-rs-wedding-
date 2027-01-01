@@ -132,7 +132,7 @@ export const MilestonesSection: React.FC<MilestonesSectionProps> = ({
 
       <div className="relative z-10 mx-auto max-w-[1140px] px-5 sm:px-8">
         {/* Top Editorial Header (matches screenshot typography & hierarchy) */}
-        <div className="max-w-[540px]">
+        <div className="reveal-up max-w-[540px]">
           <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#6F5C5A]">
             Milestones
           </p>
@@ -202,7 +202,7 @@ export const MilestonesSection: React.FC<MilestonesSectionProps> = ({
         </div>
 
         {/* Creative Interactive Stage Preview Card */}
-        <div className="mt-10 sm:mt-12 grid grid-cols-1 items-center gap-8 rounded-[30px] border border-white/75 bg-white/60 p-5 sm:p-8 backdrop-blur-xl shadow-[0_24px_60px_-22px_rgba(74,40,46,0.16)] lg:grid-cols-12 lg:gap-10">
+        <div className="reveal-up mt-10 sm:mt-12 grid grid-cols-1 items-center gap-8 rounded-[30px] border border-white/75 bg-white/60 p-5 sm:p-8 backdrop-blur-xl shadow-[0_24px_60px_-22px_rgba(74,40,46,0.16)] lg:grid-cols-12 lg:gap-10">
           {/* Left: Overlapping Dual Polaroid Showcase */}
           <div className="relative flex items-center justify-center py-2 lg:col-span-5">
             <div className="relative h-[270px] sm:h-[310px] w-full max-w-[360px]">
