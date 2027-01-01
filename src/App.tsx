@@ -13,6 +13,7 @@ import { TestimonialsSection } from './components/TestimonialsSection';
 import { TiltedShowcaseSection } from './components/TiltedShowcaseSection';
 import { MilestonesSection } from './components/MilestonesSection';
 import Timeline from './components/ui/timeline';
+import { LocationMapSection } from './components/LocationMapSection';
 import { FooterSection } from './components/FooterSection';
 import { BookingModal } from './components/BookingModal';
 import { GalleryModal } from './components/GalleryModal';
@@ -149,6 +150,8 @@ export function App() {
         ))}
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
+
+      <LocationMapSection />
 
       <FooterSection
         onOpenBooking={() => openBooking('consultation')}
